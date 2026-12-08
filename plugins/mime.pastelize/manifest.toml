@@ -1,0 +1,16 @@
+id = "mime.pastelize"
+name = "Pastelize"
+description = "Gives uncolored usernames a deterministic pastel color based on user ID."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "PaintPaletteIcon"
+main = "main.lua"
+permissions = ["discord.guilds", "discord.messages"]
+
+[[authors]]
+name = "reyyan1"
+id = "797034673846747158"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"

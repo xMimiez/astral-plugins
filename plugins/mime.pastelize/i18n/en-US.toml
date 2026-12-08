@@ -1,0 +1,4 @@
+ENABLED = "Pastelize uncolored names"
+ENABLED_SUBTITLE = "Colors authors without a server role color using a pastel hue from their user ID."
+OVERRIDE_ROLES = "Override role colors"
+OVERRIDE_ROLES_SUBTITLE = "Also pastelize users who already have a colored server role."
