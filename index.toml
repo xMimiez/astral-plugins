@@ -157,3 +157,16 @@ authors = [
 	{ name = "neoarz", id = "218675193592283137" },
 	{ name = "Mime | N0_.q3", id = "957164619061932045" },
 ]
+
+[[plugins]]
+id = "mime.silentleave"
+name = "SilentLeave"
+version = "0.0.1"
+min_api_version = "0.1.49"
+description = "Leave group DMs silently via /silentleave or automatically when leaving."
+icon = "DoorExitIcon"
+base = "plugins/mime.silentleave/"
+authors = [
+	{ name = "reyyan1", id = "797034673846747158" },
+	{ name = "Mime | N0_.q3", id = "957164619061932045" },
+]

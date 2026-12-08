@@ -1,0 +1,16 @@
+id = "mime.silentleave"
+name = "SilentLeave"
+description = "Leave group DMs silently via /silentleave or automatically when leaving."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "DoorExitIcon"
+main = "main.lua"
+permissions = ["commands", "discord.api", "net.discord", "ui.dialogs", "ui.toasts"]
+
+[[authors]]
+name = "reyyan1"
+id = "797034673846747158"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"
