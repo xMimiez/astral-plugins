@@ -3,17 +3,21 @@ local t = astral.i18n.t
 local BROWSERS = {
 	desktop = "Discord Client",
 	web = "Discord Web",
-	mobile = "Discord iOS",
+	android = "Discord Android",
+	ios = "Discord iOS",
 	console = "Discord Embedded",
+	vr = "Discord VR",
 }
 
 local section = astral.settings.section(t("PLATFORM"))
-section:choice("platform", t("PLATFORM"), "desktop", {
+section:choice("platform", t("PLATFORM"), {
 	astral.settings.option("desktop", t("DESKTOP")),
 	astral.settings.option("web", t("WEB")),
-	astral.settings.option("mobile", t("MOBILE")),
+	astral.settings.option("android", t("ANDROID")),
+	astral.settings.option("ios", t("IOS")),
 	astral.settings.option("console", t("CONSOLE")),
-}, t("PLATFORM_SUBTITLE"))
+	astral.settings.option("vr", t("VR")),
+}, "desktop", t("PLATFORM_SUBTITLE"))
 
 astral.events.on(astral.Event.GatewaySend, function(frame)
 	local data = type(frame) == "table" and frame.data or nil

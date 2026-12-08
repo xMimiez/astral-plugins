@@ -27,5 +27,5 @@ selected = "web"
 local web = handler({ data = { properties = { browser = "Discord iOS" } } })
 assert(web and web.properties.browser == "Discord Web")
 
-selected = "mobile"
+selected = "ios"
 assert(handler({ data = { properties = { browser = "Discord iOS" } } }) == nil)
