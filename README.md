@@ -1,22 +1,12 @@
-# astral plugins
+# astral-plugins
 
-Lua ports of [SnowPlugins](https://github.com/xMimiez/SnowPlugins) for astral's third-party Marketplace.
+Third-party astral plugin repository (30 Lua plugins).
 
-## Development
+## Add to astral
 
-Use `astral-dev` from the [astral plugin SDK](https://github.com/astral-app/astral/blob/v0.10.0/docs/plugins.md#third-party-repositories). Run these checks from the repository root.
+Make sure the repository is publicly readable (either public on GitHub or published via GitHub Pages), then open one of these links on your device with astral installed:
 
-```sh
-astral-dev lint plugins/*
-astral-dev test plugins/*
-```
+- **Raw GitHub URL:** `astral://repo/add?url=https%3A%2F%2Fraw.githubusercontent.com%2FxMimiez%2Fastral-plugins%2Fmain%2Findex.toml&key=pSs1MzdoBnTNlMDItOt%2FB37pbkHCU5IZoCzUR0ZF41c%3D&name=Mime%27s%20Plugins`
+- **GitHub Pages URL:** `astral://repo/add?url=https%3A%2F%2Fxmimiez.github.io%2Fastral-plugins%2Findex.toml&key=pSs1MzdoBnTNlMDItOt%2FB37pbkHCU5IZoCzUR0ZF41c%3D&name=Mime%27s%20Plugins`
 
-With Developer Mode enabled on a paired test client, run `astral-dev push plugins/<id>` to load a port for device testing.
-
-## Releases
-
-Copy `index.toml` and `plugins/` into a staging directory. Sign that directory with `astral-dev sign --key /path/to/repo-signing.pem <staging-directory>`. Keep the private key outside the repository and reuse the same key for updates.
-
-Serve the signed staging directory over HTTPS. Pass the resulting catalog URL and the public key to `astral-dev link` to generate the link users can open in astral.
-
-See [LICENSE](./LICENSE) for the repository license.
+Public signing key: `repo-signing.pub`
