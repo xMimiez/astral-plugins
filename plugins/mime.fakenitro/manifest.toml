@@ -1,0 +1,36 @@
+id = "mime.fakenitro"
+name = "FakeNitro"
+description = "Turns custom emoji codes in outgoing messages into sized Discord CDN links."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "NitroWheelIcon"
+main = "main.lua"
+permissions = ["discord.messages.send"]
+
+[[authors]]
+name = "John"
+id = "780819226839220265"
+
+[[authors]]
+name = "cocobo1"
+id = "767650984175992833"
+
+[[authors]]
+name = "kmmiio99o"
+id = "879393496627306587"
+
+[[authors]]
+name = "LampDelivery"
+id = "650805815623680030"
+
+[[authors]]
+name = "j"
+id = "1356632712861192242"
+
+[[authors]]
+name = "SerStars"
+id = "861631850681729045"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"
