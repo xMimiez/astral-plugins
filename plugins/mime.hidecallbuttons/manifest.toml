@@ -1,0 +1,20 @@
+id = "mime.hidecallbuttons"
+name = "HideCallButtons"
+description = "Hides voice and video call buttons from DMs, profiles, and friends rows."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "PhoneCallIcon"
+main = "main.lua"
+permissions = ["ui.patch"]
+
+[[authors]]
+name = "John"
+id = "780819226839220265"
+
+[[authors]]
+name = "neoarz"
+id = "218675193592283137"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"

@@ -1,0 +1,4 @@
+SECTION = "Call buttons"
+VOICE = "Hide DM voice call button"
+VIDEO = "Hide DM video call button"
+PROFILE = "Hide profile & friends call buttons"

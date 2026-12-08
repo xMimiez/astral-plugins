@@ -294,3 +294,17 @@ authors = [
 	{ name = "cocobo1", id = "767650984175992833" },
 	{ name = "Mime | N0_.q3", id = "957164619061932045" },
 ]
+
+[[plugins]]
+id = "mime.hidecallbuttons"
+name = "HideCallButtons"
+version = "0.0.1"
+min_api_version = "0.1.49"
+description = "Hides voice and video call buttons from DMs, profiles, and friends rows."
+icon = "PhoneCallIcon"
+base = "plugins/mime.hidecallbuttons/"
+authors = [
+	{ name = "John", id = "780819226839220265" },
+	{ name = "neoarz", id = "218675193592283137" },
+	{ name = "Mime | N0_.q3", id = "957164619061932045" },
+]
