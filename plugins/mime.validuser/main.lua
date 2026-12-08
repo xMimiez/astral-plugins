@@ -4,6 +4,10 @@ local REDRAWN = "astral_validuser"
 local MAX_TRACKED = 200
 local FAIL_COOLDOWN = 60
 
+local function now_secs()
+	return astral.time.now_ms() // 1000
+end
+
 astral.settings.switch("autoResolve", t("AUTO_RESOLVE"), true, t("AUTO_RESOLVE_SUBTITLE"))
 
 local resolved = {}
@@ -25,7 +29,16 @@ local function is_known_user(user, id)
 		and username ~= ""
 		and username ~= "Unknown User"
 		and username ~= "unknownuser"
+		and username ~= "unknown-user"
 		and not user.isUnknown
+end
+
+local function is_unknown_mention_text(text)
+	if type(text) ~= "string" then
+		return false
+	end
+	local lower = text:lower()
+	return lower == "@unknown-user" or lower == "@unknown user" or lower == "@invalid-user"
 end
 
 local function user_label(user, id)
@@ -67,17 +80,44 @@ local function clone_mentions(mentions)
 	return out
 end
 
-local function mention_ids(content)
-	local ids = {}
-	local seen = {}
-	if type(content) ~= "string" or not content:find("<@", 1, true) then
-		return ids
+local function collect_ids_from_text(text, ids, seen)
+	if type(text) ~= "string" or not text:find("<@", 1, true) then
+		return
 	end
-	for id in content:gmatch("<@!?(%d+)>") do
+	for id in text:gmatch("<@!?(%d+)>") do
 		if #id >= 16 and #id <= 22 and not seen[id] then
 			seen[id] = true
 			ids[#ids + 1] = id
 		end
+	end
+end
+
+local function collect_ids_from_value(value, ids, seen, depth)
+	if depth > 8 then
+		return
+	end
+	local kind = type(value)
+	if kind == "string" then
+		collect_ids_from_text(value, ids, seen)
+	elseif kind == "table" then
+		for _, item in pairs(value) do
+			collect_ids_from_value(item, ids, seen, depth + 1)
+		end
+	end
+end
+
+local function mention_ids_in_message(message)
+	local ids = {}
+	local seen = {}
+	if type(message) ~= "table" then
+		return ids
+	end
+	collect_ids_from_text(message.content, ids, seen)
+	if type(message.embeds) == "table" then
+		collect_ids_from_value(message.embeds, ids, seen, 0)
+	end
+	if type(message.components) == "table" then
+		collect_ids_from_value(message.components, ids, seen, 0)
 	end
 	return ids
 end
@@ -120,6 +160,25 @@ local function cached_user(id)
 	return nil
 end
 
+local function build_message_update(message_id, channel_id, content, embeds, components, mentions)
+	local payload = {
+		id = message_id,
+		channel_id = channel_id,
+		mentions = clone_mentions(mentions),
+		[REDRAWN] = true,
+	}
+	if type(content) == "string" then
+		payload.content = content
+	end
+	if type(embeds) == "table" and #embeds > 0 then
+		payload.embeds = embeds
+	end
+	if type(components) == "table" and #components > 0 then
+		payload.components = components
+	end
+	return payload
+end
+
 local function remember_message(message, missing_ids)
 	if type(message) ~= "table" or type(message.id) ~= "string" or type(message.channel_id) ~= "string" then
 		return
@@ -140,6 +199,8 @@ local function remember_message(message, missing_ids)
 	tracked[message.id] = {
 		channel_id = message.channel_id,
 		content = message.content,
+		embeds = type(message.embeds) == "table" and #message.embeds > 0 and message.embeds or nil,
+		components = type(message.components) == "table" and #message.components > 0 and message.components or nil,
 		mentions = clone_mentions(message.mentions),
 		waiting = waiting,
 	}
@@ -150,13 +211,10 @@ local function redraw_messages_for(user)
 		if entry.waiting[user.id] then
 			entry.waiting[user.id] = nil
 			if upsert_mention(entry.mentions, user) then
-				astral.gateway.dispatch("MESSAGE_UPDATE", {
-					id = message_id,
-					channel_id = entry.channel_id,
-					content = entry.content,
-					mentions = clone_mentions(entry.mentions),
-					[REDRAWN] = true,
-				})
+				astral.gateway.dispatch(
+					"MESSAGE_UPDATE",
+					build_message_update(message_id, entry.channel_id, entry.content, entry.embeds, entry.components, entry.mentions)
+				)
 			end
 			if next(entry.waiting) == nil then
 				tracked[message_id] = nil
@@ -169,7 +227,7 @@ local function pump_queue()
 	if in_flight then
 		return
 	end
-	local now = os.time()
+	local now = now_secs()
 	if now < global_retry_at then
 		return
 	end
@@ -200,7 +258,7 @@ local function pump_queue()
 		local err = "FAILED"
 		if type(response) == "table" and response.status == 429 then
 			local wait = type(body) == "table" and tonumber(body.retry_after) or 60
-			global_retry_at = os.time() + math.ceil(math.max(wait or 60, 1))
+			global_retry_at = now_secs() + math.ceil(math.max(wait or 60, 1))
 			err = "COOLDOWN"
 		elseif type(response) == "table" and response.ok and is_known_user(body, id) then
 			user = clone_user(body)
@@ -210,7 +268,7 @@ local function pump_queue()
 			astral.gateway.dispatch("USER_UPDATE", user)
 			redraw_messages_for(user)
 		else
-			failed_until[id] = os.time() + FAIL_COOLDOWN
+			failed_until[id] = now_secs() + FAIL_COOLDOWN
 		end
 		local callbacks = pending[id]
 		pending[id] = nil
@@ -231,7 +289,7 @@ local function enqueue_resolve(id, on_done)
 		end
 		return true
 	end
-	local now = os.time()
+	local now = now_secs()
 	if now < global_retry_at then
 		if on_done then
 			on_done(nil, "COOLDOWN")
@@ -260,7 +318,7 @@ local function process_message(message, mutate_in_place)
 	if type(message) ~= "table" or message[REDRAWN] then
 		return false
 	end
-	local ids = mention_ids(message.content)
+	local ids = mention_ids_in_message(message)
 	if #ids == 0 then
 		return false
 	end
@@ -280,13 +338,10 @@ local function process_message(message, mutate_in_place)
 	if changed and mutate_in_place then
 		message.mentions = mentions
 	elseif changed and type(message.id) == "string" and type(message.channel_id) == "string" then
-		astral.gateway.dispatch("MESSAGE_UPDATE", {
-			id = message.id,
-			channel_id = message.channel_id,
-			content = message.content,
-			mentions = mentions,
-			[REDRAWN] = true,
-		})
+		astral.gateway.dispatch(
+			"MESSAGE_UPDATE",
+			build_message_update(message.id, message.channel_id, message.content, message.embeds, message.components, mentions)
+		)
 	end
 	if #missing > 0 then
 		message.mentions = mentions
@@ -327,6 +382,50 @@ astral.events.on(astral.Event.Gateway, function(event)
 	process_message(event.data, false)
 end, { "MESSAGE_CREATE", "MESSAGE_UPDATE" })
 
+local visible_checked = {}
+
+local function inspect_visible_message(channel_id, message_id)
+	if type(channel_id) ~= "string" or type(message_id) ~= "string" or visible_checked[message_id] then
+		return
+	end
+	visible_checked[message_id] = true
+	local raw = astral.discord.raw_message(channel_id, message_id)
+	if type(raw) == "table" then
+		process_message(raw, false)
+	end
+end
+
+astral.ui.patch({ id = "message.author:" }, function(target)
+	if type(target) == "table" then
+		inspect_visible_message(target.channel_id, target.message_id)
+	end
+	return nil
+end)
+
+local styled_checked = {}
+
+astral.ui.style_text(function(node)
+	if type(node) ~= "table" or node.kind ~= astral.TextKind.Mention then
+		return nil
+	end
+	if not is_unknown_mention_text(node.text) then
+		return nil
+	end
+	local msg = type(node.message) == "function" and node:message() or nil
+	if type(msg) ~= "table" or type(msg.id) ~= "string" or type(msg.channel_id) ~= "string" then
+		return nil
+	end
+	if styled_checked[msg.id] then
+		return nil
+	end
+	styled_checked[msg.id] = true
+	local raw = astral.discord.raw_message(msg.channel_id, msg.id)
+	if type(raw) == "table" then
+		process_message(raw, false)
+	end
+	return nil
+end)
+
 astral.commands.register({
 	name = "resolveuser",
 	description = t("DESCRIPTION"),
@@ -343,7 +442,7 @@ astral.commands.register({
 			astral.gateway.dispatch("USER_UPDATE", known)
 			redraw_messages_for(known)
 			return user_label(known, id)
-		elseif os.time() < global_retry_at then
+		elseif now_secs() < global_retry_at then
 			return t("COOLDOWN")
 		elseif pending[id] then
 			return t("BUSY")

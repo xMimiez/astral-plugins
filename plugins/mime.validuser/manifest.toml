@@ -5,7 +5,7 @@ version = "0.0.2"
 min_api_version = "0.1.49"
 icon = "UserCircleIcon"
 main = "main.lua"
-permissions = ["commands", "discord.api", "discord.users", "events.gateway", "messages.local", "net.discord"]
+permissions = ["commands", "discord.api", "discord.messages", "discord.messages.content", "discord.users", "events.gateway", "messages.local", "net.discord", "ui.patch"]
 
 [[authors]]
 name = "Vendicated"
