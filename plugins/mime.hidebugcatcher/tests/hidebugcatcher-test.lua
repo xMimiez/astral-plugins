@@ -9,7 +9,8 @@ astral = {
 	},
 	ui = {
 		patch = function(sel, fn)
-			patches[sel.label or sel.id] = fn
+			local key = (sel.label or sel.id) .. (sel.path or "")
+			patches[key] = fn
 		end,
 	},
 }
@@ -17,8 +18,12 @@ astral = {
 dofile(arg[1])
 
 assert(patches["Bug Catcher Clyde, Bzzz! Found a bug? Tap to submit."]().hidden == true)
+assert(patches["Bug Catcher Clyde, Bzzz! Found a bug? Tap to submit.^"]().hidden == true)
 assert(patches["label:Bug Catcher Clyde"]().hidden == true)
+assert(patches["label:Bug Catcher Clyde^"]().hidden == true)
 
 enabled = false
 assert(patches["Bug Catcher Clyde, Bzzz! Found a bug? Tap to submit."]() == nil)
+assert(patches["Bug Catcher Clyde, Bzzz! Found a bug? Tap to submit.^"]() == nil)
 assert(patches["label:Bug Catcher Clyde"]() == nil)
+assert(patches["label:Bug Catcher Clyde^"]() == nil)
