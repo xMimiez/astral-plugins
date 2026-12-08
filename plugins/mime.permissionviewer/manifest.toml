@@ -1,0 +1,16 @@
+id = "mime.permissionviewer"
+name = "PermissionViewer"
+description = "Inspect server roles and user permissions via /permissions or channel menu."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "ShieldIcon"
+main = "main.lua"
+permissions = ["commands", "discord.guilds", "discord.members", "discord.users", "ui.dialogs", "ui.message_actions"]
+
+[[authors]]
+name = "Livie"
+id = "755950362342457384"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"

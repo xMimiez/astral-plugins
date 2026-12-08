@@ -8,8 +8,12 @@ main = "main.lua"
 permissions = ["discord.guilds", "discord.messages"]
 
 [[authors]]
-name = "reyyan1"
-id = "797034673846747158"
+name = "Cynosphere"
+id = "150745989836308480"
+
+[[authors]]
+name = "kmmiio99o"
+id = "879393496627306587"
 
 [[authors]]
 name = "Mime | N0_.q3"
