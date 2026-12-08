@@ -251,3 +251,16 @@ authors = [
 	{ name = "kmmiio99o", id = "879393496627306587" },
 	{ name = "Mime | N0_.q3", id = "957164619061932045" },
 ]
+
+[[plugins]]
+id = "mime.platformspoofer"
+name = "PlatformSpoofer"
+version = "0.0.1"
+min_api_version = "0.1.49"
+description = "Choose which platform (Desktop, Web, Mobile, Console) your Discord session reports."
+icon = "ScreenIcon"
+base = "plugins/mime.platformspoofer/"
+authors = [
+	{ name = "neoarz", id = "218675193592283137" },
+	{ name = "Mime | N0_.q3", id = "957164619061932045" },
+]

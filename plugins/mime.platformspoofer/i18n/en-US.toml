@@ -1,0 +1,6 @@
+PLATFORM = "Reported platform"
+PLATFORM_SUBTITLE = "Applied on your next gateway identify (reconnect or restart Discord)."
+DESKTOP = "Desktop"
+WEB = "Web"
+MOBILE = "Mobile (default)"
+CONSOLE = "Console"

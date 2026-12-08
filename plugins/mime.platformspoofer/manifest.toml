@@ -1,0 +1,16 @@
+id = "mime.platformspoofer"
+name = "PlatformSpoofer"
+description = "Choose which platform (Desktop, Web, Mobile, Console) your Discord session reports."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "ScreenIcon"
+main = "main.lua"
+permissions = ["gateway.send"]
+
+[[authors]]
+name = "neoarz"
+id = "218675193592283137"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"
