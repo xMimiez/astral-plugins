@@ -1,0 +1,5 @@
+SECTION = "Chat composer buttons"
+GIFT = "Hide Gift button"
+VOICE = "Hide Voice Message button"
+APPS = "Hide Apps / Commands button"
+EMOJI = "Hide Emoji button"

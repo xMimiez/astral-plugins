@@ -1,0 +1,20 @@
+id = "mime.betterchatbuttons"
+name = "BetterChatButtons"
+description = "Hide individual chat composer buttons (gift, voice message, apps, emoji)."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "ChatIcon"
+main = "main.lua"
+permissions = ["ui.patch"]
+
+[[authors]]
+name = "palmdevs"
+id = "629368283354628116"
+
+[[authors]]
+name = "neoarz"
+id = "218675193592283137"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"
