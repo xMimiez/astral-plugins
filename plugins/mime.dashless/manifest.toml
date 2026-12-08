@@ -1,11 +1,10 @@
 id = "mime.dashless"
 name = "Dashless"
 description = "Displays dashes in server channel names as spaces in the channel list."
-version = "0.0.3"
+version = "0.0.4"
 min_api_version = "0.1.49"
 icon = "TextIcon"
 main = "main.lua"
-permissions = ["discord.guilds", "ui.patch"]
 
 [[authors]]
 name = "Awesomegamergame"
