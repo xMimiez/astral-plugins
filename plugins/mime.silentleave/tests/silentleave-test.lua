@@ -4,7 +4,7 @@ local enabled = true
 astral = {
 	i18n = { t = function(k) return k end },
 	settings = { switch = function() end, get = function() return enabled end },
-	net = { intercept = function(_f, fn) intercept_fn = fn end },
+	net = { intercept = function(spec) intercept_fn = spec.request end },
 	commands = { register = function(spec) command = spec end },
 	discord = { request = function(opts, cb) discord_req = opts; cb({ ok = true }) end },
 	ui = { confirm = function(_s, cb) confirm_cb = cb end, toast = function(m) toasted = m end },

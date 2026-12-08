@@ -10,15 +10,19 @@ local function with_silent_param(path)
 	return path .. sep .. "silent=true"
 end
 
-astral.net.intercept({ method = "DELETE", path = "^/api/v%d+/channels/%d+" }, function(req)
-	if not astral.settings.get("enabled", true) or type(req) ~= "table" or type(req.path) ~= "string" then
-		return nil
-	end
-	if req.path:find("/messages", 1, true) or req.path:find("/pins", 1, true) or req.path:find("/recipients", 1, true) then
-		return nil
-	end
-	return { path = with_silent_param(req.path) }
-end)
+astral.net.intercept({
+	method = "DELETE",
+	path = "^/api/v%d+/channels/%d+",
+	request = function(req)
+		if not astral.settings.get("enabled", true) or type(req) ~= "table" or type(req.path) ~= "string" then
+			return nil
+		end
+		if req.path:find("/messages", 1, true) or req.path:find("/pins", 1, true) or req.path:find("/recipients", 1, true) then
+			return nil
+		end
+		return { path = with_silent_param(req.path) }
+	end,
+})
 
 astral.commands.register({
 	name = "silentleave",
