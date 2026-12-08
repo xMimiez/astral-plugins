@@ -5,7 +5,7 @@ version = "0.0.1"
 min_api_version = "0.1.49"
 icon = "LinkIcon"
 main = "main.lua"
-permissions = ["clipboard", "discord.messages", "discord.messages.content", "ui.dialogs", "ui.message_actions", "ui.toasts"]
+permissions = ["ui.clipboard", "discord.messages", "discord.messages.content", "ui.dialogs", "ui.message_actions", "ui.toasts"]
 
 [[authors]]
 name = "neoarz"

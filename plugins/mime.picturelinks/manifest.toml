@@ -5,7 +5,7 @@ version = "0.0.1"
 min_api_version = "0.1.49"
 icon = "ImageIcon"
 main = "main.lua"
-permissions = ["clipboard", "commands", "discord.api", "discord.users", "ui.dialogs", "ui.message_actions", "ui.toasts"]
+permissions = ["ui.clipboard", "commands", "discord.api", "discord.messages", "discord.users", "ui.dialogs", "ui.message_actions", "ui.toasts"]
 
 [[authors]]
 name = "redstonekasi"

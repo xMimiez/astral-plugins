@@ -5,7 +5,7 @@ version = "0.0.1"
 min_api_version = "0.1.49"
 icon = "TextIcon"
 main = "main.lua"
-permissions = ["ui.patch"]
+permissions = ["discord.guilds", "ui.patch"]
 
 [[authors]]
 name = "Awesomegamergame"

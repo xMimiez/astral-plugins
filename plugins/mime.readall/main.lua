@@ -49,23 +49,16 @@ astral.commands.register({
 		if #targets == 0 then
 			return t("NOTHING")
 		end
-		astral.ui.sheet({
+		astral.ui.confirm({
 			title = t("TITLE"),
-			items = {
-				{ type = astral.SheetItemType.Text, text = t("CONFIRM", { count = #targets }) },
-				{
-					type = astral.SheetItemType.Buttons,
-					buttons = {
-						{ label = t("CONFIRM_BTN"), role = astral.ButtonRole.Destructive, action = "confirm" },
-						{ label = t("CANCEL_BTN"), action = "cancel" },
-					},
-				},
-			},
-		}, function(event)
-			if type(event) == "table" and event.action == "confirm" then
+			message = t("CONFIRM", { count = #targets }),
+			confirm = t("CONFIRM_BTN"),
+			cancel = t("CANCEL_BTN"),
+			destructive = true,
+		}, function(accepted)
+			if accepted then
 				ack_batches(targets, 1, false)
 			end
-			return true
 		end)
 	end,
 })

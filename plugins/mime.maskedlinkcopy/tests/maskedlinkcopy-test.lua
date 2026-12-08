@@ -5,9 +5,10 @@ astral = {
 	SheetItemType = { Heading = "heading", Text = "text", Buttons = "buttons" },
 	i18n = { t = function(k) return k end },
 	discord = { raw_message = function() return current_msg end },
-	clipboard = { set = function(v) copied = v end },
+	
 	ui = {
 		message_action = function(_l, fn) action_fn = fn end,
+		copy = function(v) copied = v end,
 		toast = function(m) toasted = m end,
 		open = function(u) opened = u end,
 		sheet = function(_spec, cb) sheet_cb = cb end,

@@ -55,7 +55,7 @@ astral.ui.style_text(function(node)
 	if not astral.settings.get("enabled", true) then
 		return nil
 	end
-	if type(node) ~= "table" or node.kind ~= astral.TextKind.Author then
+	if type(node) ~= "table" or node.kind ~= astral.TextKind.Header then
 		return nil
 	end
 	local user_id = node.user_id or node.author_id

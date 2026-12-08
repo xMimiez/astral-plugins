@@ -1,38 +1,24 @@
 local t = astral.i18n.t
-local LEAVE_PATH = "^/api/v%d+/channels/%d+$"
 
-astral.settings.switch("alwaysSilent", t("ALWAYS_SILENT"), false, t("ALWAYS_SILENT_SUBTITLE"))
+astral.settings.switch("enabled", t("ENABLED"), true, t("ENABLED_SUBTITLE"))
 
-astral.net.intercept({
-	method = "DELETE",
-	path = LEAVE_PATH,
-	request = function(req)
-		if not astral.settings.get("alwaysSilent", false) then
-			return nil
-		end
-		if type(req) ~= "table" or type(req.url) ~= "string" then
-			return nil
-		end
-		if req.url:find("silent=", 1, true) then
-			return nil
-		end
-		local sep = req.url:find("?", 1, true) and "&" or "?"
-		return { url = req.url .. sep .. "silent=true" }
-	end,
-})
-
-local function leave_group_silently(channel_id)
-	astral.discord.request({
-		method = "DELETE",
-		path = "/channels/" .. channel_id .. "?silent=true",
-	}, function(res)
-		if type(res) == "table" and res.ok then
-			astral.ui.toast(t("LEFT"))
-		else
-			astral.ui.toast(t("FAILED"))
-		end
-	end)
+local function with_silent_param(path)
+	if path:find("silent=", 1, true) then
+		return path
+	end
+	local sep = path:find("?", 1, true) and "&" or "?"
+	return path .. sep .. "silent=true"
 end
+
+astral.net.intercept({ method = "DELETE", path = "^/api/v%d+/channels/%d+" }, function(req)
+	if not astral.settings.get("enabled", true) or type(req) ~= "table" or type(req.path) ~= "string" then
+		return nil
+	end
+	if req.path:find("/messages", 1, true) or req.path:find("/pins", 1, true) or req.path:find("/recipients", 1, true) then
+		return nil
+	end
+	return { path = with_silent_param(req.path) }
+end)
 
 astral.commands.register({
 	name = "silentleave",
@@ -41,25 +27,26 @@ astral.commands.register({
 		local channel_id = type(context) == "table" and context.channel_id or nil
 		local guild_id = type(context) == "table" and context.guild_id or nil
 		if type(channel_id) ~= "string" or channel_id == "" or (type(guild_id) == "string" and guild_id ~= "") then
-			return t("NOT_GROUP")
+			return t("ONLY_GROUP_DM")
 		end
-		astral.ui.sheet({
-			title = t("TITLE"),
-			items = {
-				{ type = astral.SheetItemType.Text, text = t("CONFIRM_BODY") },
-				{
-					type = astral.SheetItemType.Buttons,
-					buttons = {
-						{ label = t("CONFIRM_BTN"), role = astral.ButtonRole.Destructive, action = "confirm" },
-						{ label = t("CANCEL_BTN"), action = "cancel" },
-					},
-				},
-			},
-		}, function(event)
-			if type(event) == "table" and event.action == "confirm" then
-				leave_group_silently(channel_id)
-			end
-			return true
+		astral.ui.confirm({
+			title = t("CONFIRM_TITLE"),
+			message = t("CONFIRM_BODY"),
+			confirm = t("LEAVE_BTN"),
+			cancel = t("CANCEL_BTN"),
+			destructive = true,
+		}, function(accepted)
+			if not accepted then return end
+			astral.discord.request({
+				method = "DELETE",
+				path = "/channels/" .. channel_id .. "?silent=true",
+			}, function(res)
+				if type(res) == "table" and res.ok then
+					astral.ui.toast(t("LEFT_OK"))
+				else
+					astral.ui.toast(t("LEFT_FAIL"))
+				end
+			end)
 		end)
 	end,
 })

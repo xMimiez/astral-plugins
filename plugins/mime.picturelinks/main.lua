@@ -23,7 +23,7 @@ local function show_media_sheet(user)
 	local bn = banner_url(user)
 	local title = type(user.global_name) == "string" and user.global_name ~= "" and user.global_name or user.username or user.id
 	local items = {
-		{ type = astral.SheetItemType.Image, url = av, height = 220 },
+		{ type = astral.SheetItemType.Image, url = av, width = 200, height = 200, radius = 16 },
 		{
 			type = astral.SheetItemType.Buttons,
 			buttons = {
@@ -33,7 +33,7 @@ local function show_media_sheet(user)
 		},
 	}
 	if bn then
-		items[#items + 1] = { type = astral.SheetItemType.Image, url = bn, height = 140 }
+		items[#items + 1] = { type = astral.SheetItemType.Image, url = bn, height = 140, radius = 12 }
 		items[#items + 1] = {
 			type = astral.SheetItemType.Buttons,
 			buttons = {
@@ -47,12 +47,12 @@ local function show_media_sheet(user)
 		if action == "open_avatar" then
 			astral.ui.open(av)
 		elseif action == "copy_avatar" then
-			astral.clipboard.set(av)
+			astral.ui.copy(av)
 			astral.ui.toast(t("COPIED"))
 		elseif action == "open_banner" and bn then
 			astral.ui.open(bn)
 		elseif action == "copy_banner" and bn then
-			astral.clipboard.set(bn)
+			astral.ui.copy(bn)
 			astral.ui.toast(t("COPIED"))
 		end
 	end)
@@ -90,7 +90,17 @@ astral.commands.register({
 })
 
 astral.ui.message_action(t("ACTION"), function(target)
-	if type(target) == "table" and type(target.author_id) == "string" and target.author_id ~= "" then
-		open_for_user(target.author_id)
+	if type(target) ~= "table" then return end
+	local uid = type(target.author_id) == "string" and target.author_id ~= "" and target.author_id or nil
+	if not uid and type(target.channel_id) == "string" and type(target.message_id) == "string" then
+		local msg = astral.discord.raw_message(target.channel_id, target.message_id)
+		if type(msg) == "table" and type(msg.author) == "table" and type(msg.author.id) == "string" then
+			uid = msg.author.id
+		end
+	end
+	if uid then
+		open_for_user(uid)
+	else
+		astral.ui.toast(t("FAILED"))
 	end
 end, { icon = "ImageIcon" })

@@ -22,7 +22,7 @@ astral.ui.message_action(t("ACTION"), function(target)
 		return
 	end
 	if #links == 1 then
-		astral.clipboard.set(links[1].url)
+		astral.ui.copy(links[1].url)
 		astral.ui.toast(t("COPIED"))
 		return
 	end
@@ -44,7 +44,7 @@ astral.ui.message_action(t("ACTION"), function(target)
 		local link = raw_idx and links[tonumber(raw_idx)] or nil
 		if not link then return end
 		if kind == "copy" then
-			astral.clipboard.set(link.url)
+			astral.ui.copy(link.url)
 			astral.ui.toast(t("COPIED"))
 		elseif kind == "open" then
 			astral.ui.open(link.url)

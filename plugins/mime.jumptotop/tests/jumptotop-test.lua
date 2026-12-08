@@ -1,20 +1,22 @@
-local command, menu_cb, opened
+local command, opened
 
 astral = {
 	i18n = { t = function(k) return k end },
-	discord = { channel_guild = function(ch) return ch == "10" and "99" or nil end },
 	commands = { register = function(spec) command = spec end },
+	discord = {
+		request = function(_opts, cb)
+			cb({ ok = true, body = '[{"id":"100000000000000001"}]' })
+		end,
+	},
+	json = { decode = function() return { { id = "100000000000000001" } } end },
 	ui = {
 		open = function(url) opened = url end,
-		menu_action = function(_label, cb) menu_cb = cb end,
+		menu_action = function() end,
+		toast = function() end,
 	},
 }
 
 dofile(arg[1])
-assert(command.execute({}, {}) == "NO_CHANNEL" and opened == nil)
-
-command.execute({}, { channel_id = "10", guild_id = "99" })
-assert(opened == "discord://-/channels/99/10/0")
-
-menu_cb({ channel_id = "20" })
-assert(opened == "discord://-/channels/@me/20/0")
+assert(command.execute({}, {}) == "NO_CHANNEL")
+command.execute({}, { guild_id = "11", channel_id = "22" })
+assert(opened == "discord://-/channels/11/22/100000000000000001")

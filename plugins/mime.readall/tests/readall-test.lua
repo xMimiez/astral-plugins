@@ -1,9 +1,7 @@
-local command, sheet_cb, discord_req, toasted
+local command, confirm_cb, discord_req, toasted
 local stored = {}
 
 astral = {
-	SheetItemType = { Text = "text", Buttons = "buttons" },
-	ButtonRole = { Destructive = "destructive" },
 	i18n = { t = function(k, d) return d and k .. ":" .. tostring(d.count) or k end },
 	commands = { register = function(spec) command = spec end },
 	discord = {
@@ -14,7 +12,7 @@ astral = {
 		end,
 	},
 	ui = {
-		sheet = function(_spec, cb) sheet_cb = cb end,
+		confirm = function(_spec, cb) confirm_cb = cb end,
 		toast = function(msg) toasted = msg end,
 	},
 }
@@ -24,11 +22,11 @@ assert(command.execute() == "NOTHING")
 
 stored = {
 	{ key = "1", value = { id = "10", guild_id = "99", last_message_id = "500" } },
-	{ key = "2", value = { id = "11", last_message_id = "501" } }, -- DM skipped
+	{ key = "2", value = { id = "11", last_message_id = "501" } },
 }
 command.execute()
-assert(sheet_cb ~= nil)
-sheet_cb({ action = "confirm" })
+assert(confirm_cb ~= nil)
+confirm_cb(true)
 assert(discord_req.method == "POST" and discord_req.path == "/read-states/ack-bulk")
 assert(#discord_req.body.read_states == 1 and discord_req.body.read_states[1].channel_id == "10")
 assert(toasted == "DONE:1")
