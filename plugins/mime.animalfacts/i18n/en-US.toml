@@ -1,0 +1,3 @@
+DESCRIPTION = "Sends a {animal} fact."
+FAILED = "Failed to fetch a {animal} fact."
+SEND_FAILED = "Could not send the {animal} fact."

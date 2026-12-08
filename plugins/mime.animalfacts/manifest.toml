@@ -1,0 +1,20 @@
+id = "mime.animalfacts"
+name = "AnimalFacts"
+description = "Adds animal fact slash commands (/catfact, /dogfact, /foxfact, and more)."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "BookOpenIcon"
+main = "main.lua"
+permissions = ["commands", "discord.api", "network", "ui.toasts"]
+
+[[authors]]
+name = "jdev082"
+id = "1038089405161807872"
+
+[[authors]]
+name = "baxter.zip"
+id = "554042298053427211"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"

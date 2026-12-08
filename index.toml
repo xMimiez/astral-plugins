@@ -104,3 +104,17 @@ authors = [
 	{ name = "baxter.zip", id = "554042298053427211" },
 	{ name = "Mime | N0_.q3", id = "957164619061932045" },
 ]
+
+[[plugins]]
+id = "mime.animalfacts"
+name = "AnimalFacts"
+version = "0.0.1"
+min_api_version = "0.1.49"
+description = "Adds animal fact slash commands (/catfact, /dogfact, /foxfact, and more)."
+icon = "BookOpenIcon"
+base = "plugins/mime.animalfacts/"
+authors = [
+	{ name = "jdev082", id = "1038089405161807872" },
+	{ name = "baxter.zip", id = "554042298053427211" },
+	{ name = "Mime | N0_.q3", id = "957164619061932045" },
+]
