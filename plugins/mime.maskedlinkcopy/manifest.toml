@@ -1,0 +1,16 @@
+id = "mime.maskedlinkcopy"
+name = "MaskedLinkCopy"
+description = "Copy or open the real URL behind markdown masked links in a message."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "LinkIcon"
+main = "main.lua"
+permissions = ["clipboard", "discord.messages", "discord.messages.content", "ui.dialogs", "ui.message_actions", "ui.toasts"]
+
+[[authors]]
+name = "neoarz"
+id = "218675193592283137"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"

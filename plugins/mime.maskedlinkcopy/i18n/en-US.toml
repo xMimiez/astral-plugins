@@ -1,0 +1,6 @@
+ACTION = "Copy Masked Links"
+TITLE = "Masked Links"
+NONE = "No masked links found in this message."
+COPIED = "Copied link to clipboard."
+COPY = "Copy"
+OPEN = "Open"
