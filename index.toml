@@ -183,3 +183,17 @@ authors = [
 	{ name = "tralwdwdd", id = "1278723517436788897" },
 	{ name = "Mime | N0_.q3", id = "957164619061932045" },
 ]
+
+[[plugins]]
+id = "mime.showimagelinks"
+name = "ShowImageLinks"
+version = "0.0.1"
+min_api_version = "0.1.49"
+description = "Shows the URL on messages that are just a linked image or GIF."
+icon = "LinkIcon"
+base = "plugins/mime.showimagelinks/"
+authors = [
+	{ name = "Cynosphere", id = "150745989836308480" },
+	{ name = "reyyan1", id = "797034673846747158" },
+	{ name = "Mime | N0_.q3", id = "957164619061932045" },
+]

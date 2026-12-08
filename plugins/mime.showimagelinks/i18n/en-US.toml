@@ -1,0 +1,2 @@
+ENABLED = "Show image links"
+ENABLED_SUBTITLE = "Displays image and GIF embed URLs when the message hides its link."

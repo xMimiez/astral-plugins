@@ -1,0 +1,20 @@
+id = "mime.showimagelinks"
+name = "ShowImageLinks"
+description = "Shows the URL on messages that are just a linked image or GIF."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "LinkIcon"
+main = "main.lua"
+permissions = ["discord.messages", "discord.messages.content", "events.gateway", "messages.display", "net.discord"]
+
+[[authors]]
+name = "Cynosphere"
+id = "150745989836308480"
+
+[[authors]]
+name = "reyyan1"
+id = "797034673846747158"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"
