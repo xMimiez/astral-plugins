@@ -261,18 +261,35 @@ local function track_channel(channel)
 		return
 	end
 	local id = tostring(channel.id)
-	local recipients = {}
-	for _, entry in ipairs(channel.recipients or channel.rawRecipients or {}) do
+	local recipients, seen_recipients = {}, {}
+	local function add_recipient(entry)
 		if type(entry) == "table" and entry.id then
-			recipients[#recipients + 1] = {
-				id = tostring(entry.id),
-				username = entry.username,
-				global_name = entry.global_name or entry.globalName,
-				avatar = entry.avatar,
-			}
+			local uid = tostring(entry.id)
+			if not seen_recipients[uid] then
+				seen_recipients[uid] = true
+				recipients[#recipients + 1] = {
+					id = uid,
+					username = entry.username,
+					global_name = entry.global_name or entry.globalName,
+					avatar = entry.avatar,
+				}
+			end
 		elseif type(entry) == "string" or type(entry) == "number" then
-			recipients[#recipients + 1] = { id = tostring(entry) }
+			local uid = tostring(entry)
+			if not seen_recipients[uid] then
+				seen_recipients[uid] = true
+				recipients[#recipients + 1] = { id = uid }
+			end
 		end
+	end
+	for _, entry in ipairs(channel.recipients or {}) do
+		add_recipient(entry)
+	end
+	for _, entry in ipairs(channel.rawRecipients or {}) do
+		add_recipient(entry)
+	end
+	for _, entry in ipairs(channel.recipient_ids or {}) do
+		add_recipient(entry)
 	end
 	local existing = dm_channels[id]
 	dm_channels[id] = {
@@ -756,11 +773,11 @@ local function build_inbox()
 					left_children[#left_children + 1] = {
 						type = node_type.Image,
 						icon = avatar,
-						width = 28,
-						height = 28,
-						radius = 14,
+						width = 34,
+						height = 34,
+						radius = 17,
 						cover = true,
-						margin = { 0, 10, 0, 0 },
+						margin = { 0, 12, 0, 0 },
 					}
 				end
 				left_children[#left_children + 1] = {
@@ -875,42 +892,29 @@ end
 
 ui.insert({ id = "dm.row:", path = "^^>", position = astral.InsertPosition.End }, build_inbox, on_inbox_press)
 
-ui.insert({ id = "dm.row:" }, function(node)
-	local channel_id = node.key
-	local label = clean_row_label(node.label)
-	if not channel_id or channel_id == "" or not label then
-		return nil
+ui.menu_action(t("TITLE"), function(menu)
+	if menu and menu.channel_id then
+		open_channel_actions(tostring(menu.channel_id))
 	end
-	observed_labels[channel_id] = label
-	local account = astral.discord.me()
-	if account and native_list_enabled() then
-		local categories = get_categories(account)
-		if #categories > 0 and (find_channel_category(categories, channel_id) or is_dm_section_collapsed(account)) then
-			return nil
-		end
-	end
-	return {
-		type = node_type.Image,
-		icon = ICON_PIN,
-		width = 18,
-		height = 18,
-		color = "text",
-		margin = { 0, 8, 0, 4 },
-		action = "pin",
-		label = t("TITLE"),
-	}
-end, function(node, action)
-	if action == "pin" and node.key and node.key ~= "" then
-		open_channel_actions(node.key)
-	end
-end)
+end, {
+	icon = ICON_PIN,
+	when = function(menu)
+		return menu ~= nil and menu.channel_id ~= nil and menu.guild_id == nil
+	end,
+})
 
 ui.patch({ id = "dm.row:", path = "^" }, function(node)
+	local channel_id = node.key
+	if channel_id and channel_id ~= "" then
+		local label = clean_row_label(node.label)
+		if label then
+			observed_labels[channel_id] = label
+		end
+	end
 	if not native_list_enabled() then
 		return nil
 	end
 	local account = astral.discord.me()
-	local channel_id = node.key
 	if not account or not channel_id or channel_id == "" then
 		return nil
 	end

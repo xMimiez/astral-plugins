@@ -12,6 +12,7 @@ permissions = [
 	"storage",
 	"ui.dialogs",
 	"ui.insert",
+	"ui.message_actions",
 	"ui.navigate",
 	"ui.patch",
 ]

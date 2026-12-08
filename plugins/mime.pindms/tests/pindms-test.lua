@@ -2,14 +2,14 @@ local settings = { pin_order = "recent", native_list = true }
 local storage = {}
 local account = "100"
 local inserts = {}
-local patcher, gateway_handler, manage_button
+local patcher, gateway_handler, manage_button, menu_action
 local opened_channel, last_alert, current_sheet, current_handler
 local refresh_count = 0
 
 local stored_channels = {
 	{
 		key = "00000000000000000000:10",
-		value = { id = "10", type = 1, last_message_id = "200", recipients = { { id = "1", global_name = "Alice", avatar = "av1" } } },
+		value = { id = "10", type = 1, last_message_id = "200", recipients = {}, recipient_ids = { "1" } },
 	},
 	{
 		key = "00000000000000000000:20",
@@ -66,7 +66,7 @@ astral = {
 	},
 	discord = {
 		me = function() return account end,
-		user = function() return nil end,
+		user = function(id) if id == "1" then return { id = "1", global_name = "Alice", avatar = "av1" } end return nil end,
 		stored_scan = function(table_name)
 			assert(table_name == "channels")
 			return stored_channels
@@ -91,6 +91,9 @@ astral = {
 				close = function() current_sheet = nil end,
 			}
 		end,
+		menu_action = function(label, callback, options)
+			menu_action = { label = label, callback = callback, options = options }
+		end,
 		insert = function(selector, render, on_press)
 			local key = selector.id .. (selector.path or "")
 			inserts[key] = { selector = selector, render = render, on_press = on_press }
@@ -108,9 +111,10 @@ assert(inserts["dm.row:^^>"].selector.path == "^^>" and inserts["dm.row:^^>"].se
 assert(not inserts["dm.row:^^>"].render())
 assert(not patcher({ key = "10" }))
 
-local row_pin = inserts["dm.row:"].render({ key = "10", label = "Alice (direct message)" })
-assert(row_pin and row_pin.action == "pin")
-inserts["dm.row:"].on_press({ key = "10" }, "pin")
+assert(not inserts["dm.row:"])
+assert(menu_action and menu_action.options.when({ channel_id = "10" }) == true)
+assert(menu_action.options.when({ channel_id = "10", guild_id = "55" }) == false)
+menu_action.callback({ channel_id = "10" })
 assert(current_sheet.title == "Alice")
 current_handler("new_cat")
 current_handler("name", "  Close Friends  ")
@@ -121,7 +125,7 @@ assert(not current_sheet)
 local cats = storage["categories:100"]
 assert(#cats == 1 and cats[1].name == "Close Friends" and cats[1].color == 0x3498db and cats[1].channels[1] == "10")
 
-inserts["dm.row:"].on_press({ key = "20" }, "pin")
+menu_action.callback({ channel_id = "20" })
 current_handler("pin:" .. cats[1].id)
 cats = storage["categories:100"]
 assert(#cats[1].channels == 2)
