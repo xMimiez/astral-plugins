@@ -1,0 +1,5 @@
+ENABLED = "Hide typing indicator"
+ENABLED_SUBTITLE = "Blocks Discord's typing status requests while enabled."
+CMD_DESC = "Toggle hiding your typing status"
+NOW_ON = "SilentTyping is now enabled."
+NOW_OFF = "SilentTyping is now disabled."

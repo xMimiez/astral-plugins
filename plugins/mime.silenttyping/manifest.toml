@@ -1,0 +1,16 @@
+id = "mime.silenttyping"
+name = "SilentTyping"
+description = "Hides your typing status from others."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "EyeSlashIcon"
+main = "main.lua"
+permissions = ["commands", "net.discord"]
+
+[[authors]]
+name = "redstonekasi"
+id = "265064055490871297"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"
