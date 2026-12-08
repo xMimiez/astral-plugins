@@ -1,0 +1,2 @@
+ACTION = "Quick Delete"
+FAILED = "Could not delete message."

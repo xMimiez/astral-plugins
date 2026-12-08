@@ -1,0 +1,28 @@
+id = "mime.quickdelete"
+name = "QuickDelete"
+description = "Adds a one-tap Quick Delete message action without a confirmation dialog."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "TrashIcon"
+main = "main.lua"
+permissions = ["discord.api", "ui.message_actions", "ui.toasts"]
+
+[[authors]]
+name = "The Sun"
+id = "406028027768733696"
+
+[[authors]]
+name = "Purple_Ξye™"
+id = "646535537334812682"
+
+[[authors]]
+name = "kmmiio99o"
+id = "879393496627306587"
+
+[[authors]]
+name = "SerStars"
+id = "861631850681729045"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"
