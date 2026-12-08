@@ -16,10 +16,15 @@ end
 
 local english = english_strings()
 local command, settings_bytes
-local requests, replies = {}, {}
+local requests, replies, timers = {}, {}, {}
 astral = {
 	settings = {},
 	ui = {},
+	time = {
+		after = function(_, callback)
+			timers[#timers + 1] = callback
+		end,
+	},
 	log = function() end,
 	discord = {
 		permission = {},
@@ -65,9 +70,18 @@ dofile(arg[1])
 
 assert(command and command.name == "gifroulette" and command.description == english.DESCRIPTION)
 
+local function varint(value)
+	local result = {}
+	repeat
+		local byte = value & 127
+		value = value >> 7
+		result[#result + 1] = string.char(value > 0 and byte | 128 or byte)
+	until value == 0
+	return table.concat(result)
+end
+
 local function field(number, bytes)
-	assert(#bytes < 128)
-	return string.char((number << 3) | 2, #bytes) .. bytes
+	return varint((number << 3) | 2) .. varint(#bytes) .. bytes
 end
 
 local function entry(url)
@@ -75,11 +89,16 @@ local function entry(url)
 end
 
 local function run(bytes, response)
-	requests, replies = {}, {}
+	requests, replies, timers = {}, {}, {}
 	settings_bytes = bytes
 	assert(command.execute({}, { channel_id = "1" }) == nil)
 	assert(#requests == 1 and requests[1].options.path == "/users/@me/settings-proto/2")
 	requests[1].callback(response or { ok = true, body = "settings" })
+	local index = 1
+	while timers[index] do
+		timers[index]()
+		index = index + 1
+	end
 end
 
 local direct = "https://example.com/test.gif"
@@ -101,4 +120,9 @@ run(string.char(18, 4, 10))
 assert(#requests == 1 and replies[1] == english.READ_FAILED, "rejects truncated settings")
 run(nil, { ok = false })
 assert(#requests == 1 and replies[1] == english.READ_FAILED)
+local unrelated = field(1, "unrelated"):rep(5000)
+local many = entry("https://example.com/other.gif?format=webp"):rep(2500)
+run(unrelated .. field(2, many .. entry(direct)))
+assert(#timers > 0 and #replies == 0 and #requests == 2, "large settings are parsed over multiple callbacks")
+assert(requests[2].options.body.content == direct, "includes favorites beyond the first batch")
 print("gifroulette ok")

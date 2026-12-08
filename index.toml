@@ -24,8 +24,8 @@ authors = [
 [[plugins]]
 id = "mime.gifroulette"
 name = "GifRoulette"
-version = "0.0.1"
-min_api_version = "0.1.18"
+version = "0.0.2"
+min_api_version = "0.1.21"
 description = "Sends one random favorite GIF with /gifroulette."
 icon = "GifIcon"
 base = "plugins/mime.gifroulette/"

@@ -2,6 +2,7 @@ local t = astral.i18n.t
 
 local SETTINGS_PATH = "/users/@me/settings-proto/2"
 local FAVORITE_GIFS_FIELD, GIF_ENTRY_FIELD, GIF_URL_FIELD = 2, 1, 1
+local FIELDS_PER_BATCH = 128
 
 local function read_varint(bytes, at)
 	local value = 0
@@ -19,10 +20,11 @@ local function read_varint(bytes, at)
 	return nil, at
 end
 
-local function bytes_fields(bytes, number)
+local function bytes_fields(bytes, number, checkpoint)
 	local fields = {}
 	local at = 1
 	while at <= #bytes do
+		checkpoint()
 		local key
 		key, at = read_varint(bytes, at)
 		if not key or key < 8 or key > 0xFFFFFFFF then
@@ -80,18 +82,28 @@ local function normalize_url(url)
 end
 
 local function favorite_urls(bytes)
-	local groups = bytes_fields(bytes, FAVORITE_GIFS_FIELD)
+	local remaining = FIELDS_PER_BATCH
+	local function checkpoint()
+		remaining = remaining - 1
+		if remaining == 0 then
+			-- Yield so large settings blobs stay within astral's per-callback instruction budget.
+			astral.sleep(1)
+			remaining = FIELDS_PER_BATCH
+		end
+	end
+
+	local groups = bytes_fields(bytes, FAVORITE_GIFS_FIELD, checkpoint)
 	if not groups then
 		return nil
 	end
 	local strong, weak, seen = {}, {}, {}
 	for group_index = 1, #groups do
-		local entries = bytes_fields(groups[group_index], GIF_ENTRY_FIELD)
+		local entries = bytes_fields(groups[group_index], GIF_ENTRY_FIELD, checkpoint)
 		if not entries then
 			return nil
 		end
 		for _, entry in ipairs(entries) do
-			local keys = bytes_fields(entry, GIF_URL_FIELD)
+			local keys = bytes_fields(entry, GIF_URL_FIELD, checkpoint)
 			if not keys then
 				return nil
 			end
@@ -111,7 +123,8 @@ astral.commands.register({
 	description = t("DESCRIPTION"),
 	execute = function(_, context)
 		local channel_id = context.channel_id
-		astral.discord.request({ path = SETTINGS_PATH }, function(response)
+		astral.async(function()
+			local response = astral.await(astral.discord.request, { path = SETTINGS_PATH })
 			local settings = response and response.ok and astral.json.decode(response.body or "")
 			local encoded = type(settings) == "table" and settings.settings
 			local bytes = type(encoded) == "string" and astral.base64.decode(encoded)
