@@ -1,0 +1,6 @@
+COMMANDS = "Animal commands"
+ENABLE = "Enable /{animal}"
+DESCRIPTION = "Send a random {animal} image."
+DISABLED = "/{animal} is disabled in settings."
+FAILED = "Failed to fetch a {animal} image."
+SEND_FAILED = "Could not send the {animal} image."

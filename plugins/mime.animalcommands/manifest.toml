@@ -1,0 +1,16 @@
+id = "mime.animalcommands"
+name = "AnimalCommands"
+description = "Adds /dog, /cat, /fox, /duck, and /otter image commands."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "ImageIcon"
+main = "main.lua"
+permissions = ["commands", "discord.api", "network", "ui.toasts"]
+
+[[authors]]
+name = "vaiskiainen."
+id = "1465743112428064955"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"

@@ -118,3 +118,16 @@ authors = [
 	{ name = "baxter.zip", id = "554042298053427211" },
 	{ name = "Mime | N0_.q3", id = "957164619061932045" },
 ]
+
+[[plugins]]
+id = "mime.animalcommands"
+name = "AnimalCommands"
+version = "0.0.1"
+min_api_version = "0.1.49"
+description = "Adds /dog, /cat, /fox, /duck, and /otter image commands."
+icon = "ImageIcon"
+base = "plugins/mime.animalcommands/"
+authors = [
+	{ name = "vaiskiainen.", id = "1465743112428064955" },
+	{ name = "Mime | N0_.q3", id = "957164619061932045" },
+]
