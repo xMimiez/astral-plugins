@@ -8,7 +8,7 @@ astral = {
 		option = function(v, title) return { value = v, title = title } end,
 		get = function(k, fb) if settings[k] ~= nil then return settings[k] end return fb end,
 	},
-	messages = { transform = function(fn) transform = fn end },
+	messages = { transform = function(cb) transform = cb end },
 }
 
 dofile(arg[1])

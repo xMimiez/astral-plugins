@@ -9,7 +9,7 @@ astral = {
 		section = function() return { switch = function() end, text = function() end } end,
 		get = function(k, fb) if cfg[k] ~= nil then return cfg[k] end return fb end,
 	},
-	events = { on = function(_ev, fn) gw_fn = fn end },
+	events = { on = function(_ev, cb) gw_fn = cb end },
 	gateway = { resend_presence = function() resent = (resent or 0) + 1 end },
 	time = { every = function() end },
 	net = { request = function(_opts, cb) net_cb = cb end },

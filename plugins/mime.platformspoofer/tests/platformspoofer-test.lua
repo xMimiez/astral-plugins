@@ -10,8 +10,8 @@ astral = {
 		get = function() return selected end,
 	},
 	events = {
-		on = function(_ev, fn, t)
-			handler = fn
+		on = function(_ev, cb, t)
+			handler = cb
 			types = t
 		end,
 	},

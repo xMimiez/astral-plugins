@@ -12,8 +12,8 @@ astral = {
 		get = function(k, def) if k == "enabled" then return enabled end return def end,
 	},
 	ui = {
-		relabel = function(target, fn)
-			relabels[target] = fn
+		relabel = function(target, cb)
+			relabels[target] = cb
 		end,
 	},
 }

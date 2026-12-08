@@ -32,10 +32,10 @@ astral = {
 		intercept = function(spec) intercept = spec end,
 	},
 	events = {
-		on = function(_ev, fn) gateway_handler = fn end,
+		on = function(_ev, cb) gateway_handler = cb end,
 	},
 	ui = {
-		style_text = function(fn) style_handler = fn end,
+		style_text = function(cb) style_handler = cb end,
 		patch = function() end,
 	},
 	gateway = {

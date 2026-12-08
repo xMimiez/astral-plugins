@@ -6,7 +6,7 @@ astral = {
 	i18n = { t = function(k) return k end },
 	settings = { switch = function() end, get = function() return true end },
 	net = { intercept = function() end },
-	events = { on = function(_ev, fn) gw_cb = fn end },
+	events = { on = function(_ev, cb) gw_cb = cb end },
 	json = { decode = function(v) return v end },
 	messages = {
 		set_text = function(ch, id, text)

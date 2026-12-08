@@ -18,7 +18,7 @@ astral = {
 		open = function(url) opened = url end,
 		copy = function(v) copied = v end,
 		toast = function(msg) toasted = msg end,
-		message_action = function(_l, fn) action_fn = fn end,
+		message_action = function(_l, cb) action_fn = cb end,
 	},
 }
 

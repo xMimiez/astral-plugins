@@ -14,13 +14,13 @@ local RULES = {
 }
 
 for _r, rule in ipairs(RULES) do
-	local fn = function()
+	local cb = function()
 		return astral.settings.get(rule.key, rule.default) and { hidden = true } or nil
 	end
 	for _, id in ipairs(rule.ids or {}) do
-		astral.ui.patch({ id = id }, fn)
+		astral.ui.patch({ id = id }, cb)
 	end
 	for _, label in ipairs(rule.labels or {}) do
-		astral.ui.patch({ label = label }, fn)
+		astral.ui.patch({ label = label }, cb)
 	end
 end

@@ -10,8 +10,8 @@ astral = {
 		on_change = function(_k, cb) cb() end,
 	},
 	events = {
-		on = function(_ev, fn, t)
-			handler = fn
+		on = function(_ev, cb, t)
+			handler = cb
 			types = t
 		end,
 	},

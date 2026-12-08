@@ -7,7 +7,7 @@ astral = {
 	discord = { raw_message = function() return current_msg end },
 	
 	ui = {
-		message_action = function(_l, fn) action_fn = fn end,
+		message_action = function(_l, cb) action_fn = cb end,
 		copy = function(v) copied = v end,
 		toast = function(m) toasted = m end,
 		open = function(u) opened = u end,

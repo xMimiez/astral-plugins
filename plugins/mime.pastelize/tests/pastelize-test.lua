@@ -11,7 +11,7 @@ astral = {
 			return fb
 		end,
 	},
-	ui = { style_text = function(fn) styler = fn end },
+	ui = { style_text = function(cb) styler = cb end },
 }
 
 dofile(arg[1])

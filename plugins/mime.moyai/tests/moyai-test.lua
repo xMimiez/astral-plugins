@@ -6,7 +6,7 @@ astral = {
 	Event = { Gateway = "gateway" },
 	i18n = { t = function(k) return k end },
 	settings = { switch = function() end, get = function() return true end },
-	events = { on = function(_ev, fn) gw_cb = fn end },
+	events = { on = function(_ev, cb) gw_cb = cb end },
 	audio = {
 		stop = function() stopped = stopped + 1 end,
 		stream = function(url)

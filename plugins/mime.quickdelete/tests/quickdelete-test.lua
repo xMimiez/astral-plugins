@@ -9,7 +9,7 @@ astral = {
 		end,
 	},
 	ui = {
-		message_action = function(_l, fn) action_fn = fn end,
+		message_action = function(_l, cb) action_fn = cb end,
 		toast = function(m) toasted = m end,
 	},
 }
