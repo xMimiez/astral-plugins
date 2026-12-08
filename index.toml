@@ -280,3 +280,17 @@ authors = [
 	{ name = "neoarz", id = "218675193592283137" },
 	{ name = "Mime | N0_.q3", id = "957164619061932045" },
 ]
+
+[[plugins]]
+id = "mime.petpet"
+name = "PetPet"
+version = "0.0.1"
+min_api_version = "0.1.49"
+description = "Adds /petpet to send a petpet GIF of a user's avatar."
+icon = "GifIcon"
+base = "plugins/mime.petpet/"
+authors = [
+	{ name = "wolfie", id = "347096063569559553" },
+	{ name = "cocobo1", id = "767650984175992833" },
+	{ name = "Mime | N0_.q3", id = "957164619061932045" },
+]

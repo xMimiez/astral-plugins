@@ -1,0 +1,5 @@
+CMD_DESC = "Send a petpet GIF of someone's avatar"
+USER_OPT = "User ID"
+INVALID = "Enter a valid Discord user ID."
+NOT_FOUND = "Could not resolve that user."
+SEND_FAILED = "Could not send the petpet GIF."
