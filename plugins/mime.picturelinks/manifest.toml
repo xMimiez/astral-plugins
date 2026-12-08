@@ -1,0 +1,28 @@
+id = "mime.picturelinks"
+name = "PictureLinks"
+description = "Open or copy full-resolution user avatars and banners via /avatar or message menu."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "ImageIcon"
+main = "main.lua"
+permissions = ["clipboard", "commands", "discord.api", "discord.users", "ui.dialogs", "ui.message_actions", "ui.toasts"]
+
+[[authors]]
+name = "redstonekasi"
+id = "265064055490871297"
+
+[[authors]]
+name = "rico040"
+id = "619474349845643275"
+
+[[authors]]
+name = "reyyan1"
+id = "797034673846747158"
+
+[[authors]]
+name = "neoarz"
+id = "218675193592283137"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"
