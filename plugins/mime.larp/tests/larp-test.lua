@@ -1,15 +1,14 @@
-local open_editor, handle, rename, intercept
+local open_editor, handle, intercept
 local storage = {}
 local account = "10"
 local closed, refreshed, alerted, editor
 local build = {
 	text = function(text) return { text = text } end,
 	input = function(_, fields) return fields end,
-	button = function(_, action) return { action = action } end,
+	buttons = function(entries) return entries end,
 }
 astral = {
-	i18n = { t = function(key) return key end },
-	Target = { ProfileName = "profile.name" },
+	i18n = { t = function(key, fields) return fields and fields.field .. ": " .. fields.value or key end },
 	ui = {
 		build = build,
 		alert = function(_, message) alerted = message end,
@@ -18,10 +17,6 @@ astral = {
 			return { close = function() closed = true end }
 		end,
 		refresh = function() refreshed = true end,
-		relabel = function(target, callback)
-			assert(target == "profile.name")
-			rename = callback
-		end,
 	},
 	settings = { button = function(_, _, action) open_editor = action end },
 	discord = { me = function() return account end },
@@ -40,23 +35,22 @@ astral = {
 
 dofile(arg[1])
 assert(intercept.method == "GET")
-assert(not rename({ user_id = account }))
+storage["profile:10"] = { display_name = "Legacy display name" }
 open_editor()
-assert(editor.items[3].change_action == "display_name" and editor.items[3].value == "")
-handle("display_name", ("a"):rep(35))
+assert(editor.items[3].change_action == "bio" and editor.items[3].value == "")
 handle("bio", "  Local bio  ")
-handle("pronouns", "they/them")
-assert(not rename({ user_id = account }))
+handle("pronouns", ("a"):rep(45))
+assert(not storage["profile:10"].bio)
 handle("save")
 assert(closed and refreshed)
-assert(rename({ user_id = account }) == ("a"):rep(32))
-assert(not rename({ user_id = "20" }))
+assert(not storage["profile:10"].display_name)
 
 local request = { path = "/api/v9/users/10/profile" }
-local response = { status = 200, body = { user_profile = { bio = "Original" } } }
+local response = { status = 200, body = { user = { id = "10", global_name = "Original name" }, user_profile = { bio = "Original" } } }
 assert(not intercept.response({ path = "/api/v9/users/20/profile" }, response))
-local rewritten = intercept.response(request, response).body.user_profile
-assert(rewritten.bio == "Local bio" and rewritten.pronouns == "they/them")
+local rewritten = intercept.response(request, response).body
+assert(rewritten.user.global_name == "Original name")
+assert(rewritten.user_profile.bio == "Local bio" and rewritten.user_profile.pronouns == ("a"):rep(40))
 
 open_editor()
 handle("bio", " ")
@@ -64,14 +58,12 @@ handle("pronouns", "")
 account = "20"
 handle("save")
 assert(not storage["profile:20"] and storage["profile:10"].bio == "Local bio")
-assert(not rename({ user_id = "10" }))
 
 account = "10"
 open_editor()
-assert(editor.items[5].value == "Local bio")
-handle("bio", "")
-handle("pronouns", "")
-handle("save")
+assert(editor.items[2].text == "BIO: Local bio" and editor.items[3].value == "Local bio")
+assert(editor.items[6][2].action == "clear")
+handle("clear")
 assert(not intercept.response(request, response))
 
 account = nil

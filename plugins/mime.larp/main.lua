@@ -3,7 +3,6 @@ local ui = astral.ui
 local build = ui.build
 local PROFILE_PATH = "^/api/v%d+/users/(%d+)/profile$"
 local FIELDS = {
-	{ key = "display_name", label = "DISPLAY_NAME", limit = 32 },
 	{ key = "bio", label = "BIO", limit = 190 },
 	{ key = "pronouns", label = "PRONOUNS", limit = 40 },
 }
@@ -18,23 +17,29 @@ local function edit()
 		ui.alert(t("TITLE"), t("SIGN_IN"))
 		return
 	end
-	local draft = astral.storage.get(profile_key(account), {})
+	local saved_profile = astral.storage.get(profile_key(account), {})
+	local draft = { bio = saved_profile.bio, pronouns = saved_profile.pronouns }
 	local items = { build.text(t("ABOUT")) }
 	for _, field in ipairs(FIELDS) do
-		items[#items + 1] = build.text(t(field.label))
+		local label = t(field.label)
+		local saved = draft[field.key]
+		items[#items + 1] = build.text(saved and t("SAVED_VALUE", { field = label, value = saved }) or label)
 		items[#items + 1] = build.input(nil, {
 			key = field.key,
-			value = draft[field.key] or "",
-			placeholder = t(field.label),
+			value = saved or "",
+			placeholder = label,
 			change_action = field.key,
 		})
 	end
-	items[#items + 1] = build.button(t("SAVE"), "save")
+	items[#items + 1] = build.buttons({
+		{ label = t("SAVE"), action = "save" },
+		{ label = t("CLEAR"), action = "clear" },
+	})
 	local sheet
 	sheet = ui.sheet({ title = t("TITLE"), items = items, expanded = true }, function(action, value)
-		if action == "save" then
+		if action == "save" or action == "clear" then
 			if astral.discord.me() == account then
-				astral.storage.set(profile_key(account), draft)
+				astral.storage.set(profile_key(account), action == "clear" and {} or draft)
 				ui.refresh()
 			end
 			sheet:close()
@@ -51,13 +56,6 @@ local function edit()
 end
 
 astral.settings.button("edit", t("TITLE"), edit)
-
-ui.relabel(astral.Target.ProfileName, function(node)
-	local account = astral.discord.me()
-	if account and node.user_id == account then
-		return astral.storage.get(profile_key(account), {}).display_name
-	end
-end)
 
 astral.net.intercept({
 	method = "GET",

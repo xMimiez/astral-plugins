@@ -1,11 +1,11 @@
 id = "mime.larp"
 name = "Larp"
-description = "Preview a display name, bio, and pronouns on your own profile."
-version = "0.0.1"
+description = "Preview a bio and pronouns on your own profile."
+version = "0.0.2"
 min_api_version = "0.1.49"
 icon = "UserCircleIcon"
 main = "main.lua"
-permissions = ["net.discord", "storage", "ui.dialogs", "ui.relabel"]
+permissions = ["net.discord", "storage", "ui.dialogs"]
 
 [[authors]]
 name = "Mime | N0_.q3"
