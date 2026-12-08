@@ -1,0 +1,3 @@
+DESCRIPTION = "Sends a random fun fact."
+FAILED = "Failed to fetch a random fact."
+SEND_FAILED = "Could not send the random fact."

@@ -1,0 +1,16 @@
+id = "mime.randomfacts"
+name = "RandomFacts"
+description = "Adds /randomfact to send random fun facts."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "BookOpenIcon"
+main = "main.lua"
+permissions = ["commands", "discord.api", "network", "ui.toasts"]
+
+[[authors]]
+name = "baxter.zip"
+id = "554042298053427211"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"
