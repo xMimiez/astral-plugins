@@ -1,0 +1,20 @@
+id = "mime.moyai"
+name = "Moyai"
+description = "Plays the Moyai thud sound when a moai emoji is sent or reacted."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "SpeakerIcon"
+main = "main.lua"
+permissions = ["audio", "events.gateway"]
+
+[[authors]]
+name = "Cynosphere"
+id = "150745989836308480"
+
+[[authors]]
+name = "kmmiio99o"
+id = "879393496627306587"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"

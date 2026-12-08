@@ -1,0 +1,4 @@
+ENABLED = "Play Moyai sound"
+ENABLED_SUBTITLE = "Plays a thud when someone sends or reacts with the moai emoji."
+REACTIONS = "Trigger on reactions"
+REACTIONS_SUBTITLE = "Also play when a moai reaction is added."

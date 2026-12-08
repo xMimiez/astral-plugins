@@ -237,3 +237,17 @@ authors = [
 	{ name = "neoarz", id = "218675193592283137" },
 	{ name = "Mime | N0_.q3", id = "957164619061932045" },
 ]
+
+[[plugins]]
+id = "mime.moyai"
+name = "Moyai"
+version = "0.0.1"
+min_api_version = "0.1.49"
+description = "Plays the Moyai thud sound when a moai emoji is sent or reacted."
+icon = "SpeakerIcon"
+base = "plugins/mime.moyai/"
+authors = [
+	{ name = "Cynosphere", id = "150745989836308480" },
+	{ name = "kmmiio99o", id = "879393496627306587" },
+	{ name = "Mime | N0_.q3", id = "957164619061932045" },
+]
