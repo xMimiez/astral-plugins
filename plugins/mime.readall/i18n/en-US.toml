@@ -1,0 +1,8 @@
+CMD_DESC = "Mark all cached server channels as read"
+TITLE = "Mark All Read"
+CONFIRM = "{count} channels will be marked as read. This cannot be undone."
+CONFIRM_BTN = "Mark All Read"
+CANCEL_BTN = "Cancel"
+NOTHING = "No server channels with messages found to mark read."
+DONE = "Marked {count} channels as read."
+FAILED = "Some channels could not be marked as read."
