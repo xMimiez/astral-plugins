@@ -1,0 +1,12 @@
+id = "mime.localdelete"
+name = "LocalDelete"
+description = "Hides a message on this device until Discord restarts."
+version = "0.0.1"
+min_api_version = "0.1.44"
+icon = "EyeSlashIcon"
+main = "main.lua"
+permissions = ["messages.local", "net.discord", "ui.message_actions", "ui.patch"]
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"

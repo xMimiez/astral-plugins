@@ -1,0 +1,16 @@
+id = "mime.previewfile"
+name = "PreviewFile"
+description = "Opens a local preview of Discord text attachments."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "FileIcon"
+main = "main.lua"
+permissions = ["discord.messages", "discord.messages.content", "network", "ui.clipboard", "ui.dialogs", "ui.message_actions"]
+
+[[authors]]
+name = "mafu"
+id = "519760564755365888"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"

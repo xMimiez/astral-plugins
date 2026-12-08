@@ -1,0 +1,12 @@
+id = "mime.gifroulette"
+name = "GifRoulette"
+description = "Sends one random favorite GIF with /gifroulette."
+version = "0.0.1"
+min_api_version = "0.1.18"
+icon = "GifIcon"
+main = "main.lua"
+permissions = ["commands", "discord.api", "messages.local"]
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"

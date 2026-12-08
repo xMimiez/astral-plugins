@@ -1,0 +1,4 @@
+DESCRIPTION = "Send a random favorite GIF"
+EMPTY = "No favorite GIFs found. Star a GIF in the GIF picker first."
+READ_FAILED = "Could not read your favorite GIFs."
+SEND_FAILED = "Could not send the GIF."

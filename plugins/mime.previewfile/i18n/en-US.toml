@@ -1,0 +1,8 @@
+VIEW_FILE = "View file"
+LOADING = "Loading file…"
+LOAD_FAILED = "Could not load this attachment."
+NOT_TEXT = "This attachment is not UTF-8 text."
+EMPTY = "This file is empty."
+COPY = "Copy file text"
+LINE_COUNT = "Showing {shown} of {total} lines"
+TRUNCATED = "Preview limited to 16 KiB."

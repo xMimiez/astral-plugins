@@ -1,0 +1,7 @@
+TITLE = "Edit local profile"
+ABOUT = "Changes are saved for this account on this device. Clear a field to restore Discord’s value. Reopen your profile after saving."
+DISPLAY_NAME = "Display name"
+BIO = "Bio"
+PRONOUNS = "Pronouns"
+SIGN_IN = "Sign in to Discord to edit your local profile."
+SAVE = "Save"

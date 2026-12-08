@@ -1,0 +1,2 @@
+CHANNELS = "Channel IDs"
+CHANNELS_SUBTITLE = "Enter Discord channel IDs separated by spaces or newlines. Covers new media in the latest 50 messages when Discord fetches channel history."

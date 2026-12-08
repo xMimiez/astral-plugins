@@ -1,0 +1,8 @@
+TITLE = "Decor"
+BROWSE = "Browse decorations"
+LOADING = "Loading the public Decor catalog…"
+FAILED = "Could not load the Decor catalog."
+EMPTY = "The Decor catalog is empty."
+PREVIOUS = "Previous"
+NEXT = "Next"
+PAGE = "Page {page} of {pages}"

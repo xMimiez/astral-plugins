@@ -1,0 +1,79 @@
+[[plugins]]
+id = "mime.channelspoilers"
+name = "Channel Spoilers"
+version = "0.0.1"
+min_api_version = "0.1.49"
+description = "Covers media once in the newest history fetched for selected channels."
+icon = "EyeSlashIcon"
+base = "plugins/mime.channelspoilers/"
+authors = [{ name = "Mime | N0_.q3", id = "957164619061932045" }]
+
+[[plugins]]
+id = "mime.decor"
+name = "Decor"
+version = "0.0.1"
+min_api_version = "0.1.49"
+description = "Browse public Decor avatar decorations."
+icon = "UserCircleIcon"
+base = "plugins/mime.decor/"
+authors = [
+	{ name = "Fiery", id = "890228870559698955" },
+	{ name = "Mime | N0_.q3", id = "957164619061932045" },
+]
+
+[[plugins]]
+id = "mime.gifroulette"
+name = "GifRoulette"
+version = "0.0.1"
+min_api_version = "0.1.18"
+description = "Sends one random favorite GIF with /gifroulette."
+icon = "GifIcon"
+base = "plugins/mime.gifroulette/"
+authors = [{ name = "Mime | N0_.q3", id = "957164619061932045" }]
+
+[[plugins]]
+id = "mime.larp"
+name = "Larp"
+version = "0.0.1"
+min_api_version = "0.1.49"
+description = "Preview a display name, bio, and pronouns on your own profile."
+icon = "UserCircleIcon"
+base = "plugins/mime.larp/"
+authors = [{ name = "Mime | N0_.q3", id = "957164619061932045" }]
+
+[[plugins]]
+id = "mime.localdelete"
+name = "LocalDelete"
+version = "0.0.1"
+min_api_version = "0.1.44"
+description = "Hides a message on this device until Discord restarts."
+icon = "EyeSlashIcon"
+base = "plugins/mime.localdelete/"
+authors = [{ name = "Mime | N0_.q3", id = "957164619061932045" }]
+
+[[plugins]]
+id = "mime.previewfile"
+name = "PreviewFile"
+version = "0.0.1"
+min_api_version = "0.1.49"
+description = "Opens a local preview of Discord text attachments."
+icon = "FileIcon"
+base = "plugins/mime.previewfile/"
+authors = [
+	{ name = "mafu", id = "519760564755365888" },
+	{ name = "Mime | N0_.q3", id = "957164619061932045" },
+]
+
+[[plugins]]
+id = "mime.validuser"
+name = "ValidUser"
+version = "0.0.1"
+min_api_version = "0.1.49"
+description = "Look up a Discord user ID with /resolveuser."
+icon = "UserCircleIcon"
+base = "plugins/mime.validuser/"
+authors = [
+	{ name = "Vendicated", id = "343383572805058560" },
+	{ name = "Dolfies", id = "852892297661906993" },
+	{ name = "Mime | N0_.q3", id = "957164619061932045" },
+]

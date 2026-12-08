@@ -1,0 +1,12 @@
+id = "mime.channelspoilers"
+name = "Channel Spoilers"
+description = "Covers media once in the newest history fetched for selected channels."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "EyeSlashIcon"
+main = "main.lua"
+permissions = ["net.discord", "storage"]
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"

@@ -1,0 +1,20 @@
+id = "mime.validuser"
+name = "ValidUser"
+description = "Look up a Discord user ID with /resolveuser."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "UserCircleIcon"
+main = "main.lua"
+permissions = ["commands", "discord.api", "discord.users", "messages.local"]
+
+[[authors]]
+name = "Vendicated"
+id = "343383572805058560"
+
+[[authors]]
+name = "Dolfies"
+id = "852892297661906993"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"

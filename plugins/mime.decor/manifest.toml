@@ -1,0 +1,16 @@
+id = "mime.decor"
+name = "Decor"
+description = "Browse public Decor avatar decorations."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "UserCircleIcon"
+main = "main.lua"
+permissions = ["network", "ui.dialogs"]
+
+[[authors]]
+name = "Fiery"
+id = "890228870559698955"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"
