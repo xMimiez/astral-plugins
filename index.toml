@@ -308,3 +308,16 @@ authors = [
 	{ name = "neoarz", id = "218675193592283137" },
 	{ name = "Mime | N0_.q3", id = "957164619061932045" },
 ]
+
+[[plugins]]
+id = "mime.dashless"
+name = "Dashless"
+version = "0.0.1"
+min_api_version = "0.1.49"
+description = "Displays dashes in server channel names as spaces in the channel list."
+icon = "TextIcon"
+base = "plugins/mime.dashless/"
+authors = [
+	{ name = "Awesomegamergame", id = "504401951623086081" },
+	{ name = "Mime | N0_.q3", id = "957164619061932045" },
+]
