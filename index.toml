@@ -382,3 +382,16 @@ authors = [
 	{ name = "neoarz", id = "218675193592283137" },
 	{ name = "Mime | N0_.q3", id = "957164619061932045" },
 ]
+
+[[plugins]]
+id = "mime.multiscrobbler"
+name = "MultiScrobbler"
+version = "0.0.1"
+min_api_version = "0.1.49"
+description = "Shows your currently playing Last.fm track as Discord Listening Rich Presence."
+icon = "MusicIcon"
+base = "plugins/mime.multiscrobbler/"
+authors = [
+	{ name = "kmmiio99o", id = "879393496627306587" },
+	{ name = "Mime | N0_.q3", id = "957164619061932045" },
+]

@@ -1,0 +1,7 @@
+SECTION = "Last.fm Scrobbler"
+ENABLED = "Enable Last.fm RPC"
+USERNAME = "Last.fm username"
+USERNAME_PLACEHOLDER = "your-lastfm-username"
+API_KEY = "Last.fm API key"
+API_KEY_PLACEHOLDER = "32-character API key"
+APP_NAME = "Activity name"

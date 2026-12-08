@@ -1,0 +1,16 @@
+id = "mime.multiscrobbler"
+name = "MultiScrobbler"
+description = "Shows your currently playing Last.fm track as Discord Listening Rich Presence."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "MusicIcon"
+main = "main.lua"
+permissions = ["events.gateway", "gateway.send", "network", "timers"]
+
+[[authors]]
+name = "kmmiio99o"
+id = "879393496627306587"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"

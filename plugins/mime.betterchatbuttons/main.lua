@@ -13,7 +13,7 @@ local RULES = {
 	{ key = "hideEmoji", default = false, ids = { "composer.emoji" }, labels = { "Open emoji picker" } },
 }
 
-for _, rule in ipairs(RULES) do
+for _r, rule in ipairs(RULES) do
 	local fn = function()
 		return astral.settings.get(rule.key, rule.default) and { hidden = true } or nil
 	end
