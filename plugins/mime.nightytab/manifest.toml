@@ -1,0 +1,16 @@
+id = "mime.nightytab"
+name = "Nighty Tab"
+description = "Opens your HTTPS Nighty panel inside Discord."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "GlobeEarthIcon"
+main = "main.lua"
+permissions = ["network", "ui.dialogs"]
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"
+
+[[authors]]
+name = "rico | wkcp"
+id = "1361736124858630274"

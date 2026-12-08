@@ -52,6 +52,19 @@ base = "plugins/mime.localdelete/"
 authors = [{ name = "Mime | N0_.q3", id = "957164619061932045" }]
 
 [[plugins]]
+id = "mime.nightytab"
+name = "Nighty Tab"
+version = "0.0.1"
+min_api_version = "0.1.49"
+description = "Opens your HTTPS Nighty panel inside Discord."
+icon = "GlobeEarthIcon"
+base = "plugins/mime.nightytab/"
+authors = [
+	{ name = "Mime | N0_.q3", id = "957164619061932045" },
+	{ name = "rico | wkcp", id = "1361736124858630274" },
+]
+
+[[plugins]]
 id = "mime.previewfile"
 name = "PreviewFile"
 version = "0.0.1"

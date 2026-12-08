@@ -1,0 +1,4 @@
+TITLE = "Nighty panel"
+URL = "Panel URL"
+OPEN = "Open panel"
+INVALID_URL = "Enter a valid HTTPS panel URL."
