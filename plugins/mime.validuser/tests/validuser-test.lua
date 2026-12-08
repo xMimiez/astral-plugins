@@ -120,16 +120,19 @@ callbacks[2].done({ ok = true, body = { id = id4, username = "ilefnat", global_n
 assert(#dispatches == 2)
 assert(dispatches[1].kind == "USER_UPDATE" and dispatches[1].data.username == "ilefnat")
 assert(dispatches[2].kind == "MESSAGE_UPDATE" and dispatches[2].data.id == "600")
-assert(dispatches[2].data.embeds[1].fields[1].value == "<@" .. id4 .. ">")
+assert(dispatches[2].data.embeds == nil)
 assert(dispatches[2].data.mentions[1].username == "ilefnat")
 
--- 4. History intercept mutates response in place for already-resolved user
+-- 4. History intercept never re-encodes response JSON (prevents Lua {} -> JSON map errors), dispatches MESSAGE_UPDATE instead
+dispatches = {}
 local hist_body = {
 	{ id = "501", channel_id = "10", content = "hi <@" .. id2 .. ">", mentions = {} },
 }
 astral.json.decode = function() return hist_body end
 local patched = intercept.response({}, { status = 200, body = "[]" })
-assert(patched and #patched.body[1].mentions == 1 and patched.body[1].mentions[1].username == "second")
+assert(patched == nil)
+assert(#dispatches == 1 and dispatches[1].kind == "MESSAGE_UPDATE" and dispatches[1].data.id == "501")
+assert(#dispatches[1].data.mentions == 1 and dispatches[1].data.mentions[1].username == "second")
 astral.json.decode = function(body) return body end
 
 -- 5. Unresolved 404 & 429 rate-limit behavior

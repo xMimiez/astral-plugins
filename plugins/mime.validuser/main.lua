@@ -160,21 +160,18 @@ local function cached_user(id)
 	return nil
 end
 
-local function build_message_update(message_id, channel_id, content, embeds, components, mentions)
+local function build_message_update(message_id, channel_id, content, mentions)
+	local safe_mentions = clone_mentions(mentions)
 	local payload = {
 		id = message_id,
 		channel_id = channel_id,
-		mentions = clone_mentions(mentions),
 		[REDRAWN] = true,
 	}
+	if #safe_mentions > 0 then
+		payload.mentions = safe_mentions
+	end
 	if type(content) == "string" then
 		payload.content = content
-	end
-	if type(embeds) == "table" and #embeds > 0 then
-		payload.embeds = embeds
-	end
-	if type(components) == "table" and #components > 0 then
-		payload.components = components
 	end
 	return payload
 end
@@ -213,7 +210,7 @@ local function redraw_messages_for(user)
 			if upsert_mention(entry.mentions, user) then
 				astral.gateway.dispatch(
 					"MESSAGE_UPDATE",
-					build_message_update(message_id, entry.channel_id, entry.content, entry.embeds, entry.components, entry.mentions)
+					build_message_update(message_id, entry.channel_id, entry.content, entry.mentions)
 				)
 			end
 			if next(entry.waiting) == nil then
@@ -335,12 +332,10 @@ local function process_message(message, mutate_in_place)
 			end
 		end
 	end
-	if changed and mutate_in_place then
-		message.mentions = mentions
-	elseif changed and type(message.id) == "string" and type(message.channel_id) == "string" then
+	if changed and type(message.id) == "string" and type(message.channel_id) == "string" then
 		astral.gateway.dispatch(
 			"MESSAGE_UPDATE",
-			build_message_update(message.id, message.channel_id, message.content, message.embeds, message.components, mentions)
+			build_message_update(message.id, message.channel_id, message.content, mentions)
 		)
 	end
 	if #missing > 0 then
@@ -364,12 +359,8 @@ astral.net.intercept({
 		if type(messages) ~= "table" then
 			return nil
 		end
-		local changed = false
 		for _, message in ipairs(messages) do
-			changed = process_message(message, true) or changed
-		end
-		if changed then
-			return { body = astral.json.encode(messages) }
+			process_message(message, false)
 		end
 		return nil
 	end,

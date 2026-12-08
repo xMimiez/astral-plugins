@@ -6,12 +6,15 @@ local function channel_name(target)
 	if type(target.text) == "string" and target.text ~= "" then
 		return target.text
 	end
-	local cid = type(target.channel_id) == "string" and target.channel_id ~= "" and target.channel_id or nil
-	if not cid and type(target.id) == "string" then
-		cid = target.id:match("navigation%.channel:(%d+)")
+	local cid = (type(target.key) == "string" and target.key ~= "" and target.key)
+		or (type(target.id) == "string" and target.id:match("navigation%.channel:(%d+)"))
+		or nil
+	if not cid then
+		return nil
 	end
-	if cid then
-		local ch = astral.discord.stored("channels", cid)
+	local gid = astral.discord.channel_guild(cid)
+	if type(gid) == "string" and gid ~= "" then
+		local ch = astral.discord.stored("channels", gid .. ":" .. cid)
 		if type(ch) == "table" and type(ch.name) == "string" and ch.name ~= "" then
 			return ch.name
 		end
