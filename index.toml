@@ -399,7 +399,7 @@ authors = [
 [[plugins]]
 id = "mime.hidebugcatcher"
 name = "Hide Bug Catcher"
-version = "0.0.3"
+version = "0.0.4"
 min_api_version = "0.1.49"
 description = "Hides the Bug Catcher Clyde notification banner when taking a screenshot."
 icon = "EyeSlashIcon"

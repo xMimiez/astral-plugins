@@ -1,7 +1,7 @@
 id = "mime.hidebugcatcher"
 name = "Hide Bug Catcher"
 description = "Hides the Bug Catcher Clyde notification banner when taking a screenshot."
-version = "0.0.3"
+version = "0.0.4"
 min_api_version = "0.1.49"
 icon = "EyeSlashIcon"
 main = "main.lua"

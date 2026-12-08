@@ -17,13 +17,18 @@ astral = {
 
 dofile(arg[1])
 
-assert(patches["Bug Catcher Clyde, Bzzz! Found a bug? Tap to submit."]().hidden == true)
-assert(patches["Bug Catcher Clyde, Bzzz! Found a bug? Tap to submit.^"]().hidden == true)
-assert(patches["label:Bug Catcher Clyde"]().hidden == true)
-assert(patches["label:Bug Catcher Clyde^"]().hidden == true)
+for _, key in ipairs({
+	"Bug Catcher Clyde, Bzzz! Found a bug? Tap to submit.",
+	"Bug Catcher Clyde, Bzzz! Found a bug? Tap to submit.^",
+	"Bug Catcher Clyde, Bzzz! Found a bug? Tap to submit.^^",
+	"label:Bug Catcher Clyde",
+	"label:Bug Catcher Clyde^",
+	"label:Bug Catcher Clyde^^",
+}) do
+	local p = patches[key]()
+	assert(p and p.hidden == true and p.opacity == 0 and p.border_width == 0)
+end
 
 enabled = false
-assert(patches["Bug Catcher Clyde, Bzzz! Found a bug? Tap to submit."]() == nil)
-assert(patches["Bug Catcher Clyde, Bzzz! Found a bug? Tap to submit.^"]() == nil)
-assert(patches["label:Bug Catcher Clyde"]() == nil)
-assert(patches["label:Bug Catcher Clyde^"]() == nil)
+assert(patches["Bug Catcher Clyde, Bzzz! Found a bug? Tap to submit.^^"]() == nil)
+assert(patches["label:Bug Catcher Clyde^^"]() == nil)
