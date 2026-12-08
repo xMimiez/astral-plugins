@@ -312,7 +312,7 @@ authors = [
 [[plugins]]
 id = "mime.dashless"
 name = "Dashless"
-version = "0.0.2"
+version = "0.0.3"
 min_api_version = "0.1.49"
 description = "Displays dashes in server channel names as spaces in the channel list."
 icon = "TextIcon"

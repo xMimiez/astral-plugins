@@ -2,6 +2,13 @@ local t = astral.i18n.t
 
 astral.settings.switch("enabled", t("ENABLED"), true, t("ENABLED_SUBTITLE"))
 
+local function replace_dashes(text)
+	if type(text) ~= "string" or not text:find("-", 1, true) then
+		return nil
+	end
+	return (text:gsub("-", " "))
+end
+
 local function channel_name(target)
 	if type(target.text) == "string" and target.text ~= "" then
 		return target.text
@@ -22,13 +29,31 @@ local function channel_name(target)
 	return nil
 end
 
+astral.ui.relabel(astral.Target.ChannelName, function(node)
+	if not astral.settings.get("enabled", true) or type(node) ~= "table" then
+		return nil
+	end
+	return replace_dashes(node.text)
+end)
+
+astral.ui.relabel(astral.Target.ComposerPlaceholder, function(node)
+	if not astral.settings.get("enabled", true) or type(node) ~= "table" then
+		return nil
+	end
+	local text = node.text
+	if type(text) ~= "string" or not text:find("#", 1, true) then
+		return nil
+	end
+	return replace_dashes(text)
+end)
+
 astral.ui.patch({ id = "navigation.channel:" }, function(target)
 	if not astral.settings.get("enabled", true) or type(target) ~= "table" then
 		return nil
 	end
-	local name = channel_name(target)
-	if not name or not name:find("-", 1, true) then
+	local renamed = replace_dashes(channel_name(target))
+	if not renamed then
 		return nil
 	end
-	return { label = { text = name:gsub("-", " ") } }
+	return { label = { text = renamed } }
 end)

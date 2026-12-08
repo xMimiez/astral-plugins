@@ -1,16 +1,33 @@
-local patch_fn
 local enabled = true
+local patch_fn = nil
+local relabels = {}
 
 astral = {
+	Target = {
+		ChannelName = "channel.name",
+		ComposerPlaceholder = "composer.placeholder",
+	},
 	i18n = { t = function(k) return k end },
-	settings = { switch = function() end, get = function() return enabled end },
+	settings = {
+		switch = function() end,
+		get = function(k, def) if k == "enabled" then return enabled end return def end,
+	},
 	discord = {
-		channel_guild = function(cid) return cid == "55" and "99" or nil end,
-		stored = function(_t, key)
-			return key == "99:55" and { name = "local-delete-demo" } or nil
+		channel_guild = function(cid)
+			if cid == "100" then return "50" end
+			return nil
+		end,
+		stored = function(table_name, key)
+			if table_name == "channels" and key == "50:100" then
+				return { id = "100", name = "local-delete-demo" }
+			end
+			return nil
 		end,
 	},
 	ui = {
+		relabel = function(target, fn)
+			relabels[target] = fn
+		end,
 		patch = function(sel, fn)
 			assert(sel.id == "navigation.channel:")
 			patch_fn = fn
@@ -19,9 +36,18 @@ astral = {
 }
 
 dofile(arg[1])
-assert(patch_fn({ text = "general" }) == nil)
-local out = patch_fn({ key = "55" })
-assert(out and out.label and out.label.text == "local delete demo")
+
+assert(relabels["channel.name"]({ text = "miyu-bot-chat" }) == "miyu bot chat")
+assert(relabels["channel.name"]({ text = "general" }) == nil)
+assert(relabels["composer.placeholder"]({ text = "Message #miyu-bot-chat" }) == "Message #miyu bot chat")
+assert(relabels["composer.placeholder"]({ text = "Message @some-user" }) == nil)
+
+local p = patch_fn({ id = "navigation.channel:", key = "100" })
+assert(p and p.label and p.label.text == "local delete demo")
+assert(patch_fn({ id = "navigation.channel:1", text = "my-cool-channel" }).label.text == "my cool channel")
+assert(patch_fn({ id = "navigation.channel:2", text = "general" }) == nil)
 
 enabled = false
-assert(patch_fn({ key = "55" }) == nil)
+assert(relabels["channel.name"]({ text = "miyu-bot-chat" }) == nil)
+assert(relabels["composer.placeholder"]({ text = "Message #miyu-bot-chat" }) == nil)
+assert(patch_fn({ id = "navigation.channel:", key = "100" }) == nil)

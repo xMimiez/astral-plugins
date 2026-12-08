@@ -308,7 +308,7 @@ local function enqueue_resolve(id, on_done)
 	return true
 end
 
-local function process_message(message, mutate_in_place)
+local function process_message(message)
 	if not astral.settings.get("autoResolve", true) then
 		return false
 	end
@@ -360,7 +360,7 @@ astral.net.intercept({
 			return nil
 		end
 		for _, message in ipairs(messages) do
-			process_message(message, false)
+			process_message(message)
 		end
 		return nil
 	end,
@@ -370,7 +370,7 @@ astral.events.on(astral.Event.Gateway, function(event)
 	if type(event) ~= "table" or type(event.data) ~= "table" then
 		return
 	end
-	process_message(event.data, false)
+	process_message(event.data)
 end, { "MESSAGE_CREATE", "MESSAGE_UPDATE" })
 
 local visible_checked = {}
@@ -382,7 +382,7 @@ local function inspect_visible_message(channel_id, message_id)
 	visible_checked[message_id] = true
 	local raw = astral.discord.raw_message(channel_id, message_id)
 	if type(raw) == "table" then
-		process_message(raw, false)
+		process_message(raw)
 	end
 end
 
@@ -412,7 +412,7 @@ astral.ui.style_text(function(node)
 	styled_checked[msg.id] = true
 	local raw = astral.discord.raw_message(msg.channel_id, msg.id)
 	if type(raw) == "table" then
-		process_message(raw, false)
+		process_message(raw)
 	end
 	return nil
 end)
