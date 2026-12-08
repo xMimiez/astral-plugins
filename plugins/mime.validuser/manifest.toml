@@ -1,11 +1,11 @@
 id = "mime.validuser"
 name = "ValidUser"
-description = "Look up a Discord user ID with /resolveuser."
-version = "0.0.1"
+description = "Resolves unknown user mentions in messages and adds /resolveuser."
+version = "0.0.2"
 min_api_version = "0.1.49"
 icon = "UserCircleIcon"
 main = "main.lua"
-permissions = ["commands", "discord.api", "discord.users", "messages.local"]
+permissions = ["commands", "discord.api", "discord.users", "events.gateway", "messages.local", "net.discord"]
 
 [[authors]]
 name = "Vendicated"

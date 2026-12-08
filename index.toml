@@ -80,9 +80,9 @@ authors = [
 [[plugins]]
 id = "mime.validuser"
 name = "ValidUser"
-version = "0.0.1"
+version = "0.0.2"
 min_api_version = "0.1.49"
-description = "Look up a Discord user ID with /resolveuser."
+description = "Resolves unknown user mentions in messages and adds /resolveuser."
 icon = "UserCircleIcon"
 base = "plugins/mime.validuser/"
 authors = [
