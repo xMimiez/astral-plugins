@@ -1,0 +1,16 @@
+id = "mime.neveridle"
+name = "NeverIdle"
+description = "Stops Discord from switching your presence status to Idle."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "CircleCheckIcon"
+main = "main.lua"
+permissions = ["gateway.send"]
+
+[[authors]]
+name = "neoarz"
+id = "218675193592283137"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"

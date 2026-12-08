@@ -1,0 +1,2 @@
+ENABLED = "Prevent idle status"
+ENABLED_SUBTITLE = "Rewrites outgoing Idle presence updates to Online."
