@@ -1,0 +1,3 @@
+CMD_DESC = "Jump to the first message in this channel"
+MENU_LABEL = "Jump to Top"
+NO_CHANNEL = "Open a channel first."

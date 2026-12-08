@@ -1,0 +1,16 @@
+id = "mime.jumptotop"
+name = "JumpToTop"
+description = "Jump to the first message in a channel via /jumptotop or the channel menu."
+version = "0.0.1"
+min_api_version = "0.1.49"
+icon = "ArrowLargeUpIcon"
+main = "main.lua"
+permissions = ["commands", "discord.guilds", "ui.dialogs", "ui.message_actions"]
+
+[[authors]]
+name = "tralwdwdd"
+id = "1278723517436788897"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"
