@@ -372,9 +372,9 @@ authors = [
 [[plugins]]
 id = "mime.betterchatbuttons"
 name = "BetterChatButtons"
-version = "0.0.1"
+version = "0.0.2"
 min_api_version = "0.1.49"
-description = "Hide individual chat composer buttons (gift, voice message, apps, emoji)."
+description = "Customize message bar buttons and placeholder text."
 icon = "ChatIcon"
 base = "plugins/mime.betterchatbuttons/"
 authors = [

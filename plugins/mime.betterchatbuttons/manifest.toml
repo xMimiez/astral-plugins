@@ -1,11 +1,11 @@
 id = "mime.betterchatbuttons"
 name = "BetterChatButtons"
-description = "Hide individual chat composer buttons (gift, voice message, apps, emoji)."
-version = "0.0.1"
+description = "Customize message bar buttons and placeholder text."
+version = "0.0.2"
 min_api_version = "0.1.49"
 icon = "ChatIcon"
 main = "main.lua"
-permissions = ["ui.patch"]
+permissions = ["ui.patch", "ui.insert", "ui.composer"]
 
 [[authors]]
 name = "palmdevs"
