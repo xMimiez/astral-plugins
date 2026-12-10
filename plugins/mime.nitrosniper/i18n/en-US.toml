@@ -1,0 +1,7 @@
+ENABLED = "Enabled"
+ENABLED_SUBTITLE = "Snipe gift codes from new messages."
+IGNORE_OWN = "Ignore my gift links"
+IGNORE_OWN_SUBTITLE = "Do not redeem links you send."
+WEBHOOK = "Result webhook"
+WEBHOOK_PLACEHOLDER = "https://discord.com/api/webhooks/..."
+CMD_DESC = "Show NitroSniper stats and the last result"

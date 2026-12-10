@@ -1,0 +1,7 @@
+signature = "UNSIGNED"
+
+[files]
+"i18n/en-US.toml" = "a49809fa478d8b84f325524e1a4bc122b427574b04294c89df42bf0f7f853813"
+"main.lua" = "3eff381406301789dd778ffcb8f14a7969da29633b0f03f36188393c52acadfb"
+"main.luac" = "4973f40765b19378b8032546dd4abe4c35f8665c8dab3eae2d5058ea7a94e55f"
+"manifest.toml" = "ab48d6a9fc841f2562a7dd11a66c4906af281dfbad0b806afbab2244e589464a"

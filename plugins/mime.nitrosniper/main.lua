@@ -4,6 +4,8 @@
 -- Astral is headless: hCaptcha challenges are reported as failures.
 
 -- Lua patterns have no alternation; cover both host shapes separately.
+local t = astral.i18n.t
+
 local GIFT_LINK = "discord%.gift/(%w+)"
 local GIFT_HOST = "discordapp%.com/gifts/(%w+)"
 local GIFT_HOST2 = "discord%.com/gifts/(%w+)"
@@ -13,9 +15,9 @@ local seen, queue = {}, {}
 local claiming = false
 local stats = { queued = 0, claimed = 0, failed = 0, last_result = "Waiting for new gift links" }
 
-astral.settings.switch("enabled", "Enabled", true, "Snipe gift links from new messages")
-astral.settings.switch("ignoreOwnGiftLinks", "Ignore my gift links", false, "Do not redeem links you send")
-astral.settings.text("webhookUrl", "Result webhook", "", { placeholder = "https://discord.com/api/webhooks/..." })
+astral.settings.switch("enabled", t("ENABLED"), true, t("ENABLED_SUBTITLE"))
+astral.settings.switch("ignoreOwnGiftLinks", t("IGNORE_OWN"), false, t("IGNORE_OWN_SUBTITLE"))
+astral.settings.text("webhookUrl", t("WEBHOOK"), "", { placeholder = t("WEBHOOK_PLACEHOLDER") })
 
 local function valid_code(code)
 	return type(code) == "string" and #code >= 16 and #code <= 24 and code:match("^%w+$")
@@ -216,7 +218,7 @@ end)
 
 astral.commands.register({
 	name = "nitrosniper",
-	description = "Show NitroSniper stats and the last result",
+	description = t("CMD_DESC"),
 	execute = function()
 		return string.format(
 			"Queued %d · Claimed %d · Failed %d\n%s",

@@ -199,16 +199,6 @@ authors = [
 ]
 
 [[plugins]]
-id = "mime.nitrosniper"
-name = "NitroSniper"
-version = "1.0.0"
-min_api_version = "0.1.49"
-description = "Snipes Nitro gift codes from new messages with a deduplicated queue, retry handling and webhook result embeds."
-icon = "GiftIcon"
-base = "plugins/mime.nitrosniper/"
-authors = [{ name = "neoarz", id = "218675193592283137" }, { name = "Mime | N0_.q3", id = "957164619061932045" }]
-
-[[plugins]]
 id = "mime.pastelize"
 name = "Pastelize"
 version = "0.0.1"
