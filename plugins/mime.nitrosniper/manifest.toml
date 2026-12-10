@@ -5,7 +5,7 @@ version = "1.0.0"
 min_api_version = "0.1.49"
 icon = "GiftIcon"
 main = "main.lua"
-permissions = ["commands", "discord.api", "events.gateway", "network", "ui.toasts"]
+permissions = ["commands", "discord.api", "discord.users", "events.messages.filter", "network"]
 
 [[authors]]
 name = "neoarz"

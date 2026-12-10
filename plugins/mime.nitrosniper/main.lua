@@ -9,7 +9,6 @@ local GIFT_HOST = "discordapp%.com/gifts/(%w+)"
 local GIFT_HOST2 = "discord%.com/gifts/(%w+)"
 local SUCCESS_COLOR, FAILURE_COLOR = 4437377, 15746887
 
-local started_at = os.time()
 local seen, queue = {}, {}
 local claiming = false
 local stats = { queued = 0, claimed = 0, failed = 0, last_result = "Waiting for new gift links" }
@@ -33,18 +32,6 @@ local function gift_codes(content)
 	for code in content:gmatch(GIFT_HOST) do add(code) end
 	for code in content:gmatch(GIFT_HOST2) do add(code) end
 	return found
-end
-
-local function message_timestamp(data)
-	local ts = data.timestamp
-	if type(ts) == "string" then
-		local y, mo, d, h, mi, s = ts:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)T(%d%d):(%d%d):(%d%d)")
-		if y then
-			return os.time({ year = y, month = mo, day = d, hour = h, min = mi, sec = s, isdst = false })
-		end
-		return 0
-	end
-	return 0
 end
 
 local function message_link(guild_id, channel_id, message_id)
@@ -113,7 +100,7 @@ local function redeem_sync(code, channel_id, attempt)
 		return true, nil
 	end
 	local status = response.status or 0
-	local body = type(response.body) == "string" and astral.json.decode(response.body) or {}
+	local body = response.json
 	if type(body) ~= "table" then
 		body = {}
 	end
@@ -135,13 +122,10 @@ local function resolve_gift_type_sync(code)
 	local response = astral.await(astral.discord.request, {
 		path = "/entitlements/gift-codes/" .. code .. "?with_application=false&with_subscription_plan=true",
 	})
-	if not (response and response.ok and type(response.body) == "string") then
+	if not (response and response.ok and type(response.json) == "table") then
 		return nil
 	end
-	local body = astral.json.decode(response.body)
-	if type(body) ~= "table" then
-		return nil
-	end
+	local body = response.json
 	local plan, listing = body.subscription_plan, body.store_listing
 	return (plan and plan.name) or (listing and listing.sku and listing.sku.name) or nil
 end
@@ -164,7 +148,7 @@ local function drain()
 				end
 				if result == "retry" then
 					outcome = "rate limited"
-					astral.sleep(math.min(detail or 5, 120))
+					astral.sleep(math.min((detail or 5), 120) * 1000)
 				else
 					outcome = detail or "unknown error"
 					break
@@ -181,6 +165,10 @@ local function drain()
 			local gift_type
 			if ok and astral.settings.get("webhookUrl", "") ~= "" then
 				gift_type = resolve_gift_type_sync(item.code)
+				if item.author_id and not item.author_name then
+					local user = astral.discord.user(item.author_id)
+					item.author_name = type(user) == "table" and (user.global_name or user.username) or nil
+				end
 			end
 			send_webhook(ok and "claimed" or "failed", item, gift_type, elapsed_ms)
 		end
@@ -188,29 +176,22 @@ local function drain()
 	end)
 end
 
-astral.events.on(astral.Event.Gateway, function(event)
+-- message.filter delivers incoming MESSAGE_CREATE with content before
+-- Phoenix sees it; we never return true (we never suppress messages).
+astral.events.on(astral.Event.MessageFilter, function(event)
 	if not astral.settings.get("enabled", true) then
 		return
 	end
-	if type(event) ~= "table" or event.type ~= "MESSAGE_CREATE" or type(event.data) ~= "table" then
+	if type(event) ~= "table" or type(event.content) ~= "string" or event.content == "" then
 		return
 	end
-	local data = event.data
-	if type(data.content) ~= "string" or data.content == "" then
+	if event.edited then
 		return
 	end
-	if message_timestamp(data) < started_at then
+	if astral.settings.get("ignoreOwnGiftLinks", false) and event.from_me then
 		return
 	end
-	if astral.settings.get("ignoreOwnGiftLinks", false) then
-		local me = astral.discord.me()
-		local me_id = type(me) == "table" and me.id or nil
-		if me_id and data.author and data.author.id == me_id then
-			return
-		end
-	end
-	local author = data.author or {}
-	for _, code in ipairs(gift_codes(data.content)) do
+	for _, code in ipairs(gift_codes(event.content)) do
 		if not seen[code] then
 			seen[code] = true
 			if #queue >= 100 then
@@ -218,11 +199,11 @@ astral.events.on(astral.Event.Gateway, function(event)
 			else
 				queue[#queue + 1] = {
 					code = code,
-					channel_id = data.channel_id,
-					guild_id = data.guild_id,
-					message_id = data.id,
-					author_id = author.id,
-					author_name = author.global_name or author.username,
+					channel_id = event.channel_id,
+					guild_id = event.guild_id,
+					message_id = event.message_id,
+					author_id = event.author_id,
+					author_name = nil,
 				}
 				stats.queued = stats.queued + 1
 			end
@@ -231,7 +212,7 @@ astral.events.on(astral.Event.Gateway, function(event)
 	if #queue > 0 then
 		drain()
 	end
-end, { "MESSAGE_CREATE" })
+end)
 
 astral.commands.register({
 	name = "nitrosniper",
