@@ -1,0 +1,16 @@
+id = "mime.nitrosniper"
+name = "NitroSniper"
+description = "Snipes Nitro gift codes from new messages with a deduplicated queue, retry handling and webhook result embeds."
+version = "1.0.0"
+min_api_version = "0.1.49"
+icon = "GiftIcon"
+main = "main.lua"
+permissions = ["commands", "discord.api", "events.gateway", "network", "ui.toasts"]
+
+[[authors]]
+name = "neoarz"
+id = "218675193592283137"
+
+[[authors]]
+name = "Mime | N0_.q3"
+id = "957164619061932045"
